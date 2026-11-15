@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jhon Alejandro Vega Ramírez | Ingeniero multimedia</title>
-<meta name="description" content="Portafolio de Jhon Alejandro Vega Ramírez, ingeniero multimedia en Cali y Yumbo: identidad de marca, producción audiovisual y contenidos de formación. Descarga su hoja de vida.">
+<title>Jhon Alejandro Vega Ramírez | Productor audiovisual y diseñador de marca</title>
+<meta name="description" content="Hoja de vida y portafolio de Jhon Alejandro Vega Ramírez, ingeniero multimedia en Cali y Yumbo: producción audiovisual, identidad de marca y contenidos de formación.">
 <meta name="author" content="Jhon Alejandro Vega Ramírez">
 <meta name="theme-color" content="#0F2340">
 <link rel="canonical" href="https://javegapro.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://javegapro.github.io/">
-<meta property="og:title" content="Jhon Alejandro Vega Ramírez | Ingeniero multimedia">
-<meta property="og:description" content="Marcas, video y formación que se entienden a la primera. Cali, Yumbo o remoto.">
-<meta property="og:image" content="https://javegapro.github.io/cv/img/javega.jpg">
+<meta property="og:title" content="Jhon Alejandro Vega Ramírez | Productor audiovisual y diseñador de marca">
+<meta property="og:description" content="Ingeniero multimedia con más de seis años de experiencia en producción audiovisual, identidad de marca y contenidos de formación.">
+<meta property="og:image" content="https://javegapro.github.io/cv/foto.jpg">
 <link rel="preload" href="cv/fonts/InterDisplay-Bold.ttf" as="font" type="font/ttf" crossorigin>
 <style>
 @font-face{font-family:"Inter";src:url(cv/fonts/Inter-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
@@ -73,7 +73,8 @@ p{margin:0 0 1em}
 .rot{display:inline-grid;vertical-align:bottom;overflow:hidden;color:var(--mint);padding-bottom:.06em;margin-bottom:-.06em}
 .rot .rw{grid-area:1/1;display:inline-block}
 .still .rot .rw:not(:first-child){visibility:hidden}
-.sub{font-size:clamp(1.05rem,1.6vw,1.25rem);color:#C9D3E0;max-width:40ch;margin:26px 0 30px}
+.hero .role{font:700 clamp(1.35rem,2.5vw,2.05rem)/1.2 "Inter Display","Inter",sans-serif;color:var(--mint);margin:20px 0 0;letter-spacing:-.01em}
+.sub{font-size:clamp(1.02rem,1.5vw,1.18rem);color:#C9D3E0;max-width:54ch;margin:22px 0 30px}
 .actions{display:flex;flex-wrap:wrap;gap:12px}
 .cam{position:relative;justify-self:end;width:min(100%,400px);aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#0d2140}
 .cam img{width:100%;height:118%;object-fit:cover;object-position:50% 20%;filter:saturate(1.05)}
@@ -102,7 +103,11 @@ p{margin:0 0 1em}
 .reel-sec{padding:96px 0 80px}
 .reel-head{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end;margin-bottom:40px}
 .reel-head p{color:var(--muted);margin:0;max-width:46ch}
-.reel{position:relative;list-style:none;margin:0;padding:34px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.reel{position:relative;list-style:none;margin:0;padding:34px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.reel .frame{display:block;width:100%;padding:0;font:inherit;cursor:pointer;appearance:none;text-decoration:none}
+.reel .frame .pi{width:56px;height:56px;animation:none}
+.reel .frame .pi::before{margin-left:5px;border-left-width:17px;border-top-width:11px;border-bottom-width:11px}
+.reel .frame:hover .pi{animation:pulse 1.6s infinite}
 .reel::before{content:"";position:absolute;top:12px;left:0;right:0;height:2px;background:var(--line)}
 .reel-playhead{position:absolute;top:0;left:0;width:2px;height:calc(100% + 8px);background:var(--playhead);z-index:3}
 .reel-playhead::before{content:"";position:absolute;top:0;left:-7px;border-left:8px solid transparent;border-right:8px solid transparent;border-top:12px solid var(--playhead)}
@@ -129,6 +134,15 @@ p{margin:0 0 1em}
 .scene .media img{width:100%;height:100%;object-fit:cover}
 .scene .media.logo{display:grid;place-items:center;background:#fff;border:1px solid var(--line)}
 .scene .media.logo img{width:72%;height:auto;object-fit:contain}
+.scene .media.fit{display:grid;place-items:center;background:#E4F3FB}
+.scene .media.fit img{width:100%;height:100%;object-fit:contain}
+.xp{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.xp h3{font-size:1.35rem;margin:0 0 18px}
+.xl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.xl li{display:grid;grid-template-columns:150px 1fr;gap:4px 20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.xl .d{grid-row:span 2;color:var(--teal);font-weight:600;font-size:.92rem;font-variant-numeric:tabular-nums;padding-top:2px}
+.xl strong{color:var(--ink);font-weight:600;line-height:1.35}
+.xl .t{color:var(--muted);font-size:.95rem;line-height:1.5}
 .scene .media.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:transparent}
 .scene .media.pair button{all:unset;cursor:zoom-in;border-radius:12px;overflow:hidden}
 .scene .num{font:600 .9rem/1 "Inter",sans-serif;color:var(--playhead);display:flex;align-items:center;gap:10px;margin-bottom:14px}
@@ -243,12 +257,15 @@ dialog::backdrop{background:rgba(6,14,28,.9)}
   .stats{grid-template-columns:1fr 1fr}
   .stat:nth-child(3){padding-left:0;border-left:0}
   .stat:nth-child(n+3){border-top:1px solid rgba(255,255,255,.14)}
-  .reel{grid-template-columns:repeat(5,70%);overflow-x:auto;scroll-snap-type:x mandatory}
+  .reel{grid-template-columns:repeat(4,70%);overflow-x:auto;scroll-snap-type:x mandatory}
   .reel li{scroll-snap-align:start}
   .reel-playhead{display:none}
   .motion .reel li{opacity:1}
   .cvs{grid-template-columns:1fr 1fr}
   .tc{display:none}
+  .xp{grid-template-columns:1fr;gap:40px}
+  .xl li{grid-template-columns:1fr}
+  .xl .d{grid-row:auto}
 }
 @media (max-width:560px){
   .wrap{padding:0 18px}
@@ -261,12 +278,13 @@ dialog::backdrop{background:rgba(6,14,28,.9)}
 </style>
 </head>
 <body>
-<a class="skip" href="#escenas">Saltar al contenido</a>
+<a class="skip" href="#proyectos">Saltar al contenido</a>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#">Alejandro Vega<span>, ingeniero multimedia</span></a>
     <nav aria-label="Secciones">
-      <a href="#escenas">Escenas</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#experiencia">Experiencia</a>
       <a href="#video">Video</a>
       <a href="#diseno">Diseño</a>
       <a href="#fotografia">Fotografía</a>
@@ -281,11 +299,12 @@ dialog::backdrop{background:rgba(6,14,28,.9)}
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div>
-      <p class="kicker">Jhon Alejandro Vega Ramírez, ingeniero multimedia</p>
-      <h1 id="hero-title" aria-label="Hago que tu marca, tu video o tu curso se entienda a la primera.">
-        <span aria-hidden="true"><span class="mask"><span class="w">Hago</span></span> <span class="mask"><span class="w">que</span></span> <span class="mask"><span class="w">tu</span></span> <span class="rot"><span class="rw">marca</span><span class="rw">video</span><span class="rw">curso</span></span><br><span class="mask"><span class="w">se</span></span> <span class="mask"><span class="w">entienda</span></span> <span class="mask"><span class="w">a</span></span> <span class="mask"><span class="w">la</span></span> <span class="mask"><span class="w">primera.</span></span></span>
+      <p class="kicker">Ingeniero Multimedia | Yumbo, Valle del Cauca</p>
+      <h1 id="hero-title" aria-label="Jhon Alejandro Vega Ramírez">
+        <span aria-hidden="true"><span class="mask"><span class="w">Jhon</span></span> <span class="mask"><span class="w">Alejandro</span></span><br><span class="mask"><span class="w">Vega</span></span> <span class="mask"><span class="w">Ramírez</span></span></span>
       </h1>
-      <p class="sub">Creé la identidad de ESPY, produje formación para Eficacia y videos que emitió Telepacífico. Trabajo en Cali, Yumbo o en remoto.</p>
+      <p class="role"><span class="sr">Productor audiovisual, diseñador de identidad de marca y diseñador de contenidos de formación</span><span class="rot" aria-hidden="true"><span class="rw">Productor audiovisual</span><span class="rw">Diseñador de identidad de marca</span><span class="rw">Diseñador de contenidos de formación</span></span></p>
+      <p class="sub">Más de seis años de experiencia en producción audiovisual, diseño de marca y contenidos de formación para entidades públicas, empresas y artistas. Diseñé la identidad corporativa de ESPY, creé a Clara, su agente virtual, y he producido trabajos emitidos en Telepacífico.</p>
       <div class="actions">
         <a class="btn primary magnet" href="#hoja-de-vida">Descargar hoja de vida</a>
         <button class="btn ghost magnet" type="button" data-yt="ntMooW2DwVw" data-title="Showreel"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>Ver showreel</button>
@@ -299,10 +318,10 @@ dialog::backdrop{background:rgba(6,14,28,.9)}
   </div>
   <div class="wrap">
     <div class="stats">
-      <div class="stat"><strong data-count="10" data-prefix="+">+10</strong><span>proyectos de video, fotografía y diseño para clientes</span></div>
-      <div class="stat"><strong data-count="5" data-prefix="+" data-suffix=" años">+5 años</strong><span>de experiencia certificada en diseño, video y formación</span></div>
-      <div class="stat"><strong>2023</strong><span>año desde el que ESPY usa la marca que diseñé</span></div>
-      <div class="stat"><strong>TV</strong><span>videos míos emitidos en Telepacífico</span></div>
+      <div class="stat"><strong data-count="6" data-prefix="+" data-suffix=" años">+6 años</strong><span>de experiencia en video, diseño y formación</span></div>
+      <div class="stat"><strong>2023</strong><span>año desde el que ESPY usa la identidad que diseñé</span></div>
+      <div class="stat"><strong>TV</strong><span>trabajos emitidos en Telepacífico</span></div>
+      <div class="stat"><strong>PSPO I</strong><span>Product Owner certificado por Scrum.org</span></div>
     </div>
   </div>
 </section>
@@ -312,54 +331,68 @@ dialog::backdrop{background:rgba(6,14,28,.9)}
   <span>Identidad de marca</span><span>Edición de video</span><span>Motion graphics</span><span>E-learning</span><span>Fotografía</span><span>Personajes y agentes de IA</span>
 </div></div>
 
-<section class="reel-sec" aria-labelledby="reel-title">
+<section class="reel-sec" id="proyectos" aria-labelledby="reel-title">
   <div class="wrap">
     <div class="reel-head">
-      <h2 id="reel-title" data-split>Mi recorrido, cuadro por cuadro</h2>
-      <p>De la producción independiente a la marca de una empresa pública y a los agentes de IA. Diez años sin pausa.</p>
+      <h2 id="reel-title" data-split>Proyectos destacados</h2>
+      <p>Una muestra de mi trabajo en video, marca y personajes, en orden cronológico.</p>
     </div>
     <ol class="reel">
       <span class="reel-playhead" aria-hidden="true"></span>
-      <li><div class="frame"><img src="cv/img/javega.jpg" alt="Banner diseñado para Jdmaray Cali SPA" loading="lazy"></div><span class="yr">2016</span><strong>Primeros proyectos</strong><span class="cap">Video, fotografía y diseño como independiente.</span></li>
-      <li><div class="frame"><img src="cv/img/cali.jpg" alt="Invitación al Encuentro Intercultural de la Alcaldía de Cali" loading="lazy"></div><span class="yr">2020</span><strong>Comunicación pública</strong><span class="cap">Piezas, presentaciones y video para Cali y Yumbo.</span></li>
-      <li><div class="frame"><img src="https://i.ytimg.com/vi/NsDssGC4P4o/hqdefault.jpg" alt="Clase en video Photoshop desde cero" loading="lazy"></div><span class="yr">2022</span><strong>Enseñar con video</strong><span class="cap">Formación corporativa en Eficacia.</span></li>
-      <li><div class="frame logo"><img src="img/espy-logo.png" alt="Logo de ESPY" loading="lazy"></div><span class="yr">2023</span><strong>La marca de ESPY</strong><span class="cap">Su identidad, en uso desde 2023.</span></li>
-      <li><div class="frame"><div class="sketch" aria-hidden="true"><i style="height:40%"></i><i style="height:65%"></i><i style="height:50%"></i><i style="height:85%"></i><i style="height:70%"></i></div></div><span class="yr">2026</span><strong>Clara y herramientas con IA</strong><span class="cap">Un personaje, un tablero y un directorio.</span></li>
+      <li><button class="frame" type="button" data-yt="TLjHcX4UPHg" data-title="UniChef: Cheesecake de maracuyá"><img src="img/logros/unichef.jpg" alt="Cheesecake de maracuyá en un episodio de UniChef" loading="lazy"><span class="pi" aria-hidden="true"></span></button><span class="yr">2020</span><strong>Renovación de UniChef</strong><span class="cap">Dirigí, produje y edité el programa de cocina y lideré la renovación de su formato.</span></li>
+      <li><button class="frame" type="button" data-yt="CGccljx4QxQ" data-title="Suave, de Mauna: video lyric oficial"><img src="img/logros/suave.jpg" alt="Cuadro del video lyric de Suave con las letras animadas" loading="lazy"><span class="pi" aria-hidden="true"></span></button><span class="yr">2020</span><strong>Lanzamiento de «Suave», de Mauna</strong><span class="cap">Video lyric en 48 horas, campaña en redes, entrevista en Telepacífico y estreno en plataformas.</span></li>
+      <li><a class="frame logo" href="https://espyumbo.com" target="_blank" rel="noopener"><img src="img/espy-logo.png" alt="Logo de ESPY" loading="lazy"></a><span class="yr">2023</span><strong>Identidad corporativa de ESPY</strong><span class="cap">Logo, paleta, patrón, eslogan y aplicaciones, en uso en web, uniformes y señalética.</span></li>
+      <li><a class="frame" href="https://www.automatas.co" target="_blank" rel="noopener"><img src="img/logros/clara.jpg" alt="Clara, la agente virtual de ESPY" loading="lazy"></a><span class="yr">2026</span><strong>Clara, agente virtual de ESPY</strong><span class="cap">Nombre, eslogan, tono, historia y personaje, y su video animado en 2D.</span></li>
     </ol>
   </div>
 </section>
 
-<section class="scenes" id="escenas" aria-labelledby="scenes-title">
+<section class="scenes" id="experiencia" aria-labelledby="scenes-title">
   <div class="wrap scenes-intro">
-    <h2 id="scenes-title" data-split>Cinco escenas de mi trabajo</h2>
-    <p>Cada una resuelve el mismo problema: que una idea complicada llegue clara a quien la necesita.</p>
+    <h2 id="scenes-title" data-split>Experiencia laboral</h2>
+    <p>Cargos principales, del más reciente al más antiguo. El detalle completo está en la hoja de vida.</p>
   </div>
   <div class="scenes-track">
     <article class="scene">
       <div class="media logo"><img src="img/espy-logo.png" alt="Logo de ESPY, la identidad corporativa que diseñé" loading="lazy"></div>
       <div class="txt-col">
-        <p class="num">Escena 1 de 5</p>
-        <h3>La marca de ESPY</h3>
-        <p class="when">Empresa Oficial de Servicios Públicos de Yumbo, 2023</p>
-        <p>Diseñé la identidad corporativa completa: logo, paleta, patrón gráfico, eslogan y aplicaciones. Hoy está en la web, los uniformes, los documentos y la señalética.</p>
+        <p class="num">ago. 2022 – actual</p>
+        <h3>Ingeniero multimedia</h3>
+        <p class="when">ESPY S.A. E.S.P. | Yumbo | Prestación de servicios</p>
         <ul>
-          <li>Supervisé el diseño de la nueva web y administro el portal en WordPress y Elementor Pro.</li>
-          <li>Produzco videos animados, infografías y presentaciones para usuarios de estratos bajos y adultos mayores.</li>
+          <li>Diseñé la identidad corporativa completa: logo, paleta, patrón gráfico, eslogan y aplicaciones, en uso desde 2023 en web, uniformes, documentos y señalética.</li>
+          <li>Produzco videos animados, infografías y presentaciones en lenguaje claro para población vulnerable y adultos mayores.</li>
+          <li>Supervisé el diseño de la nueva web, la administro en WordPress y Elementor Pro, y construí con IA un tablero presupuestal y el directorio de la intranet.</li>
         </ul>
-        <a href="https://espyumbo.com" target="_blank" rel="noopener">Ver la marca en espyumbo.com</a>
+        <a href="https://espyumbo.com" target="_blank" rel="noopener">Ver la identidad en espyumbo.com</a>
       </div>
     </article>
     <article class="scene">
-      <div class="media"><button class="playbtn" type="button" data-yt="NsDssGC4P4o" data-title="Photoshop desde cero"><img src="https://i.ytimg.com/vi/NsDssGC4P4o/hqdefault.jpg" alt="" loading="lazy"><span class="pi" aria-hidden="true"></span><span class="sr">Reproducir la clase Photoshop desde cero</span></button></div>
+      <div class="media fit"><img src="img/logros/clara.jpg" alt="Clara, la agente virtual de ESPY" loading="lazy"></div>
       <div class="txt-col">
-        <p class="num">Escena 2 de 5</p>
-        <h3>Formación que se entiende</h3>
-        <p class="when">Eficacia y Ezenza, 2020 a 2022</p>
-        <p>Produje videos y animaciones para programas de formación corporativa: guion, rodaje en chroma key, edición, animación y entrega.</p>
+        <p class="num">jun. 2024 – actual</p>
+        <h3>Cofundador y Product Owner</h3>
+        <p class="when">Autómatas S.A.S.</p>
         <ul>
-          <li>Coordiné locución, guiones instruccionales, juegos educativos y módulos SCORM con cuestionarios en Articulate Storyline.</li>
-          <li>Enseñé diseño gráfico y producción audiovisual en Avant Garde, y grabé la clase Photoshop desde cero, de casi dos horas.</li>
+          <li>Creé a Clara, la agente virtual de ESPY: nombre, juegos de palabras y eslogan, tono de comunicación, historia y diseño del personaje.</li>
+          <li>Produje con Flow el video animado en 2D de su nacimiento, con el ciclo del agua en ESPY, dos plantas y personal de la empresa ilustrados, y lugares icónicos de Yumbo.</li>
+          <li>Levanto los requerimientos de los clientes para soluciones de IA y automatización, en conjunto con el equipo técnico.</li>
         </ul>
+        <a href="https://www.automatas.co" target="_blank" rel="noopener">Conocer Autómatas</a>
+      </div>
+    </article>
+    <article class="scene">
+      <div class="media"><button class="playbtn" type="button" data-yt="TLjHcX4UPHg" data-title="UniChef: Cheesecake de maracuyá"><img src="img/logros/unichef.jpg" alt="" loading="lazy"><span class="pi" aria-hidden="true"></span><span class="sr">Reproducir un episodio de UniChef</span></button></div>
+      <div class="txt-col">
+        <p class="num">ene. 2016 – jun. 2024</p>
+        <h3>Productor audiovisual y diseñador independiente</h3>
+        <p class="when">JAVEGA | Marca propia | Proyectos independientes</p>
+        <ul>
+          <li>Dirigí, produje y edité UniChef, programa de cocina en YouTube (2020), y lideré a un equipo de tres personas en la renovación del formato: guion, eslogan, intro animada, música, iluminación y planos.</li>
+          <li>Edité y animé en 48 horas el video lyric oficial de «Suave», de Mauna (2020), y gestioné su lanzamiento: campaña de expectativa, entrevista en Telepacífico, registro del artista en plataformas y estreno con registro de derechos.</li>
+          <li>Operé cámara en los segmentos Saludablemente de Tardes del Sol (Telepacífico) y en tres rodajes de videoclips, y produje e-learning para Eficacia y Ezenza (2020 – 2022).</li>
+        </ul>
+        <a href="#video">Ver los videos</a>
       </div>
     </article>
     <article class="scene">
@@ -368,52 +401,50 @@ dialog::backdrop{background:rgba(6,14,28,.9)}
         <button type="button" data-img="img/diseno/yumbo-tuberculosis.jpg" data-cap="Conversatorio sobre tuberculosis, Alcaldía de Yumbo"><img src="cv/img/yumbo.jpg" alt="Pieza del conversatorio sobre tuberculosis de la Alcaldía de Yumbo" loading="lazy"></button>
       </div>
       <div class="txt-col">
-        <p class="num">Escena 3 de 5</p>
-        <h3>Comunicación pública</h3>
-        <p class="when">Alcaldías de Cali y Yumbo, 2020 a 2022</p>
-        <p>Para la Secretaría de Paz y Cultura Ciudadana de Cali diseñé las presentaciones de rendición de cuentas de la Secretaría y de la Alcaldía y un libro con ilustraciones de niños, y produje videos que emitió Telepacífico.</p>
+        <p class="num">ago. 2020 – abr. 2022</p>
+        <h3>Ingeniero multimedia</h3>
+        <p class="when">Alcaldías de Cali y Yumbo | Prestación de servicios</p>
         <ul>
-          <li>En Yumbo diseñé piezas institucionales y contenidos para las pantallas internas de la administración municipal.</li>
+          <li>Secretaría de Paz y Cultura Ciudadana de Cali (ago. – dic. 2020 y jul. – sep. 2021): diseñé las presentaciones de rendición de cuentas de la Secretaría y de la Alcaldía y un libro con ilustraciones de niños, y produje videos que emitió Telepacífico.</li>
+          <li>Prensa y Comunicaciones de Yumbo (ago. 2021 – abr. 2022): diseñé piezas institucionales y contenidos para las pantallas internas, y realicé transmisiones en vivo con OBS y Wirecast.</li>
         </ul>
-      </div>
-    </article>
-    <article class="scene">
-      <div class="media"><button class="playbtn" type="button" data-yt="CGccljx4QxQ" data-title="Video lyric: Suave (Mauna)"><img src="https://i.ytimg.com/vi/CGccljx4QxQ/hqdefault.jpg" alt="" loading="lazy"><span class="pi" aria-hidden="true"></span><span class="sr">Reproducir el video lyric de Suave</span></button></div>
-      <div class="txt-col">
-        <p class="num">Escena 4 de 5</p>
-        <h3>Cámara, edición y color</h3>
-        <p class="when">JAVEGA (2016 a 2024) y Autómatas</p>
-        <p>Más de 10 proyectos de video, fotografía y diseño para marcas y entidades.</p>
-        <ul>
-          <li>Realicé el video lyric de Suave (Mauna), con tipografía animada.</li>
-          <li>Dirigí, grabé y edité UniChef, un programa de cocina en YouTube.</li>
-          <li>Fui camarógrafo en los segmentos Saludablemente de Tardes del Sol, en Telepacífico.</li>
-        </ul>
-        <a href="#video">Ver los videos</a>
-      </div>
-    </article>
-    <article class="scene">
-      <div class="media"><div class="dash" aria-hidden="true"><div class="row"><b></b><b></b><b></b></div><div class="bars"><div class="sketch"><i style="height:45%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:62%"></i></div></div></div></div>
-      <div class="txt-col">
-        <p class="num">Escena 5 de 5</p>
-        <h3>Clara y herramientas con IA</h3>
-        <p class="when">Autómatas y ESPY, 2026</p>
-        <p>En Autómatas, empresa de la que soy socio fundador, creé a Clara, la agente virtual de ESPY: su nombre, los juegos de palabras y el eslogan, el tono, su historia y el diseño del personaje.</p>
-        <ul>
-          <li>Me reúno con los clientes, entiendo sus necesidades y levanto los requerimientos; con eso el equipo técnico cotiza y construye la solución.</li>
-          <li>Hice el video animado en 2D del nacimiento de Clara con Flow, con el ciclo del agua, personal real de la empresa y lugares de Yumbo.</li>
-          <li>En ESPY construí con Claude y Gemini un tablero presupuestal y un directorio para la intranet.</li>
-        </ul>
-        <a href="https://www.automatas.co" target="_blank" rel="noopener">Conocer a Clara en automatas.co</a>
       </div>
     </article>
   </div>
-  <div class="scene-dots" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+  <div class="scene-dots" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+</section>
+
+<section class="block" id="formacion" aria-labelledby="more-title">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="more-title" data-split>Más experiencia y formación</h2><p>Docencia, agencia, investigación y estudios que completan mi perfil.</p></div>
+    <div class="xp">
+      <div>
+        <h3>Más experiencia</h3>
+        <ul class="xl">
+          <li><span class="d">feb. 2023 – nov. 2024</span><strong>Docente de diseño gráfico y producción audiovisual</strong><span class="t">Avant Garde, Yumbo. Docente por horas: clases prácticas con la suite Adobe, evaluadas con proyectos y entregables.</span></li>
+          <li><span class="d">abr. – jul. 2022</span><strong>Diseñador de contenidos de formación</strong><span class="t">Eficacia S.A., Cali. Contrato laboral: videos y animaciones para formación corporativa, guiones instruccionales, locución y módulos SCORM en Articulate Storyline.</span></li>
+          <li><span class="d">mar. – may. 2021</span><strong>Diseñador gráfico</strong><span class="t">Concepto Agencia de Medios y Mercadeo, Cali: piezas para redes e impresos, fotografía y video.</span></li>
+          <li><span class="d">2019 – 2020</span><strong>Asistente de la Dirección de I+D</strong><span class="t">Fundación Pro-Scientia: producción y posproducción de entrevistas en vivo y pregrabadas.</span></li>
+          <li><span class="d">2018</span><strong>Proyecto audiovisual pedagógico</strong><span class="t">Colegio Bautista de Yumbo: talleres de video y un cortometraje en inglés con estudiantes de grado décimo.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Formación y certificaciones</h3>
+        <ul class="xl">
+          <li><span class="d">2018</span><strong>Ingeniero Multimedia</strong><span class="t">Universidad de San Buenaventura Cali. Matrícula profesional COPNIA vigente.</span></li>
+          <li><span class="d">2018</span><strong>Técnico laboral en auxiliar de diseño gráfico</strong><span class="t">Instituto Centro de Sistemas del Valle.</span></li>
+          <li><span class="d">2025</span><strong>Professional Scrum Product Owner I (PSPO I)</strong><span class="t">Scrum.org. <a href="https://www.scrum.org/certificates/1267987" target="_blank" rel="noopener">Verificar credencial</a></span></li>
+          <li><span class="d">2020</span><strong>DaVinci Resolve 16 Certified End User</strong><span class="t">Blackmagic Design.</span></li>
+          <li><span class="d">Idiomas</span><strong>Español nativo e inglés intermedio (B1)</strong><span class="t">En curso: Generative AI Leader (Google Cloud), English for IT (Cisco) e IA práctica para marketing (Santander Open Academy).</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="block dark" id="video" aria-labelledby="video-title">
   <div class="wrap">
-    <div class="sec-head"><h2 id="video-title" data-split>La sala de edición</h2><p>Dirección, edición, color y animación. Dale play y se abre aquí mismo.</p></div>
+    <div class="sec-head"><h2 id="video-title" data-split>Video y animación</h2><p>Dirección, cámara, edición, color y animación.</p></div>
     <div class="grid" id="video-grid"></div>
   </div>
 </section>
@@ -441,8 +472,8 @@ dialog::backdrop{background:rgba(6,14,28,.9)}
 
 <section class="final" id="hoja-de-vida" aria-labelledby="final-title">
   <div class="wrap">
-    <h2 id="final-title" data-split>¿Tu equipo necesita a alguien que diseñe, grabe y explique?</h2>
-    <p class="lead">Descarga la hoja de vida que corresponde a tu vacante o escríbeme por WhatsApp. Te respondo el mismo día.</p>
+    <h2 id="final-title" data-split>Hoja de vida y contacto</h2>
+    <p class="lead">Descarga la versión que corresponde a la vacante: diseño, video o formación.</p>
     <div class="cvs">
       <a class="cvcard" href="cv/HV_Jhon_Alejandro_Vega_Ramirez_Diseno_Grafico.pdf" download><strong>Diseño y marca</strong><span>Para cargos de diseño gráfico, identidad de marca y mercadeo creativo.</span><em>Descargar PDF</em></a>
       <a class="cvcard" href="cv/HV_Jhon_Alejandro_Vega_Ramirez_Video.pdf" download><strong>Video y audiovisual</strong><span>Para edición, producción y comunicación audiovisual.</span><em>Descargar PDF</em></a>
@@ -455,7 +486,7 @@ dialog::backdrop{background:rgba(6,14,28,.9)}
       <a href="https://www.youtube.com/@javegapro" target="_blank" rel="noopener">YouTube <span>@javegapro</span></a>
       <a href="https://instagram.com/javegapro" target="_blank" rel="noopener">Instagram <span>@javegapro</span></a>
     </div>
-    <p class="more">También puedes ver la <a href="cv/">hoja de vida interactiva</a>.</p>
+    <p class="more">También puedes ver la <a href="cv/">hoja de vida en línea</a>.</p>
   </div>
 </section>
 </main>
@@ -473,14 +504,14 @@ dialog::backdrop{background:rgba(6,14,28,.9)}
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 const VIDEOS = [
-  ["ntMooW2DwVw", "Showreel", "Dirección creativa"],
-  ["CGccljx4QxQ", "Video lyric: Suave (Mauna)", "Tipografía animada"],
-  ["TLjHcX4UPHg", "UniChef: Cheesecake", "Programa de cocina"],
-  ["SRH1ImvnXFI", "UniChef: Pamplona", "Programa de cocina"],
-  ["rtvkiEu0xyo", "UniChef: Postre", "Programa de cocina"],
-  ["kZLIan0Hr-E", "Prueba de color: KAPO", "Etalonaje"],
-  ["3GLjAoBXZV8", "Detrás de cámaras: Desnúdame, de Alejo Djoy", "Postproducción"],
-  ["NsDssGC4P4o", "Photoshop desde cero", "Clase en video"]
+  ["CGccljx4QxQ", "Suave, de Mauna: video lyric oficial", "Edición y letras animadas, 2020"],
+  ["TLjHcX4UPHg", "UniChef: cheesecake de maracuyá", "Dirección, producción y edición, 2020"],
+  ["SRH1ImvnXFI", "UniChef: pamplona de cerdo", "Dirección, producción y edición, 2020"],
+  ["rtvkiEu0xyo", "UniChef: postre de pan", "Dirección, producción y edición, 2020"],
+  ["ntMooW2DwVw", "Showreel 2019", "Dirección, cámara, color y posproducción"],
+  ["3GLjAoBXZV8", "Desnúdame, de Alejo Djoy: detrás de cámaras", "Cámara y edición, 2019"],
+  ["kZLIan0Hr-E", "Prueba de color: La reina de la noche", "Etalonaje, 2019"],
+  ["NsDssGC4P4o", "Photoshop desde cero", "Clase en video, proyecto personal"]
 ];
 const DESIGN = [
   ["cali-encuentro", "Alcaldía de Cali", "Invitación a un encuentro cultural"],
@@ -594,7 +625,7 @@ if (motion) {
     gsap.to(o, { v: +n.dataset.count, duration: 1.8, ease: "power2.out", delay: 1.1, onUpdate: () => (n.textContent = pre + Math.round(o.v) + suf) });
   });
 
-  // Rotating word: marca, video, curso
+  // Rotating role under the name
   const rw = gsap.utils.toArray(".rot .rw");
   gsap.set(rw.slice(1), { yPercent: 110 });
   const rot = gsap.timeline({ repeat: -1, delay: 2.4 });
@@ -637,6 +668,7 @@ if (motion) {
   gsap.set(".card", { opacity: 0, y: 50 });
   ScrollTrigger.batch(".card", { start: "top 92%", once: true, onEnter: (b) => gsap.to(b, { opacity: 1, y: 0, duration: .8, ease: "power3.out", stagger: .07 }) });
   gsap.from(".track", { x: -30, opacity: 0, stagger: .08, duration: .6, scrollTrigger: { trigger: "#tracks", start: "top 85%" } });
+  gsap.from(".xl li", { y: 24, opacity: 0, stagger: .05, duration: .6, ease: "power3.out", scrollTrigger: { trigger: ".xp", start: "top 85%" } });
   gsap.from(".cvcard", { y: 50, opacity: 0, stagger: .1, duration: .8, ease: "power3.out", scrollTrigger: { trigger: ".cvs", start: "top 88%" } });
   gsap.from(".links a", { y: 20, opacity: 0, stagger: .06, duration: .6, scrollTrigger: { trigger: ".links", start: "top 92%" } });
 

@@ -629,7 +629,7 @@ if (motion) {
   const rw = gsap.utils.toArray(".rot .rw");
   gsap.set(rw.slice(1), { yPercent: 110 });
   const rot = gsap.timeline({ repeat: -1, delay: 2.4 });
-  rw.forEach((w, i) => { const next = rw[(i + 1) % rw.length]; rot.to(w, { yPercent: -110, duration: .6, ease: "power3.inOut" }, "+=1.6").fromTo(next, { yPercent: 110 }, { yPercent: 0, duration: .6, ease: "power3.inOut" }, "<"); });
+  rw.forEach((w, i) => { const next = rw[(i + 1) % rw.length]; rot.to(w, { yPercent: -110, duration: .6, ease: "power3.inOut" }, "+=1.6").fromTo(next, { yPercent: 110 }, { yPercent: 0, duration: .6, ease: "power3.inOut", immediateRender: false }, "<"); });
 
   // Portrait drifts slower than the page
   gsap.to(".cam img", { yPercent: -12, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });

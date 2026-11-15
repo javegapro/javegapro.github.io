@@ -217,6 +217,11 @@ section.dark .txt span{color:#AFC0D4}
 .cvcard strong{font:700 1.15rem/1.25 "Inter Display","Inter",sans-serif}
 .cvcard span{color:#AFC0D4;font-size:.93rem;line-height:1.45;flex:1}
 .cvcard em{font-style:normal;font-weight:600;color:var(--mint);font-size:.92rem}
+.cvcard.main{grid-column:1/-1;flex-direction:row;align-items:center;gap:24px;background:var(--mint);border-color:var(--mint);color:var(--ink)}
+.cvcard.main span{color:#163A40}
+.cvcard.main em{color:var(--ink);white-space:nowrap}
+.cvcard.main:hover{background:#fff;border-color:#fff;color:var(--ink)}
+@media (max-width:560px){.cvcard.main{flex-direction:column;align-items:flex-start}}
 .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:44px}
 .links a{display:inline-flex;gap:10px;align-items:center;padding:14px 18px;border:1px solid #2A4775;border-radius:10px;text-decoration:none;color:#fff;font-weight:600;background:transparent;transition:border-color .25s,background .25s}
 .links a span{color:#AFC0D4;font-weight:400}
@@ -303,10 +308,10 @@ dialog::backdrop{background:rgba(6,14,28,.9)}
       <h1 id="hero-title" aria-label="Jhon Alejandro Vega Ramírez">
         <span aria-hidden="true"><span class="mask"><span class="w">Jhon</span></span> <span class="mask"><span class="w">Alejandro</span></span><br><span class="mask"><span class="w">Vega</span></span> <span class="mask"><span class="w">Ramírez</span></span></span>
       </h1>
-      <p class="role"><span class="sr">Productor audiovisual, diseñador de identidad de marca y diseñador de contenidos de formación</span><span class="rot" aria-hidden="true"><span class="rw">Productor audiovisual</span><span class="rw">Diseñador de identidad de marca</span><span class="rw">Diseñador de contenidos de formación</span></span></p>
-      <p class="sub">Más de seis años de experiencia en producción audiovisual, diseño de marca y contenidos de formación para entidades públicas, empresas y artistas. Diseñé la identidad corporativa de ESPY, creé a Clara, su agente virtual, y he producido trabajos emitidos en Telepacífico.</p>
+      <p class="role"><span class="sr">Productor audiovisual, diseñador de identidad de marca, diseñador de contenidos de formación, webmaster y automatización con IA</span><span class="rot" aria-hidden="true"><span class="rw">Productor audiovisual</span><span class="rw">Diseñador de identidad de marca</span><span class="rw">Diseñador de contenidos de formación</span><span class="rw">Webmaster y automatización con IA</span></span></p>
+      <p class="sub">Más de seis años de experiencia en producción audiovisual, diseño de marca, contenidos de formación y gestión web con automatización mediante IA. Diseñé la identidad corporativa de ESPY, creé a Clara, su agente virtual, y he producido trabajos emitidos en Telepacífico.</p>
       <div class="actions">
-        <a class="btn primary magnet" href="#hoja-de-vida">Descargar hoja de vida</a>
+        <a class="btn primary magnet" href="cv/HV_Jhon_Alejandro_Vega_Ramirez.pdf" download>Descargar hoja de vida</a>
         <button class="btn ghost magnet" type="button" data-yt="ntMooW2DwVw" data-title="Showreel"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>Ver showreel</button>
       </div>
     </div>
@@ -335,14 +340,14 @@ dialog::backdrop{background:rgba(6,14,28,.9)}
   <div class="wrap">
     <div class="reel-head">
       <h2 id="reel-title" data-split>Proyectos destacados</h2>
-      <p>Una muestra de mi trabajo en video, marca y personajes, en orden cronológico.</p>
+      <p>Una muestra de mi trabajo en marca, personajes y video, del más reciente al más antiguo.</p>
     </div>
     <ol class="reel">
       <span class="reel-playhead" aria-hidden="true"></span>
-      <li><button class="frame" type="button" data-yt="TLjHcX4UPHg" data-title="UniChef: Cheesecake de maracuyá"><img src="img/logros/unichef.jpg" alt="Cheesecake de maracuyá en un episodio de UniChef" loading="lazy"><span class="pi" aria-hidden="true"></span></button><span class="yr">2020</span><strong>Renovación de UniChef</strong><span class="cap">Dirigí, produje y edité el programa de cocina y lideré la renovación de su formato.</span></li>
-      <li><button class="frame" type="button" data-yt="CGccljx4QxQ" data-title="Suave, de Mauna: video lyric oficial"><img src="img/logros/suave.jpg" alt="Cuadro del video lyric de Suave con las letras animadas" loading="lazy"><span class="pi" aria-hidden="true"></span></button><span class="yr">2020</span><strong>Lanzamiento de «Suave», de Mauna</strong><span class="cap">Video lyric en 48 horas, campaña en redes, entrevista en Telepacífico y estreno en plataformas.</span></li>
+      <li><a class="frame" href="https://www.automatas.co" target="_blank" rel="noopener"><img src="img/logros/clara.jpg" alt="Clara, la agente virtual de ESPY" loading="lazy"></a><span class="yr">2026</span><strong>Clara, agente virtual de ESPY</strong><span class="cap">Naming, eslogan, tono, narrativa y personaje, y su video animado en 2D.</span></li>
       <li><a class="frame logo" href="https://espyumbo.com" target="_blank" rel="noopener"><img src="img/espy-logo.png" alt="Logo de ESPY" loading="lazy"></a><span class="yr">2023</span><strong>Identidad corporativa de ESPY</strong><span class="cap">Logo, paleta, patrón, eslogan y aplicaciones, en uso en web, uniformes y señalética.</span></li>
-      <li><a class="frame" href="https://www.automatas.co" target="_blank" rel="noopener"><img src="img/logros/clara.jpg" alt="Clara, la agente virtual de ESPY" loading="lazy"></a><span class="yr">2026</span><strong>Clara, agente virtual de ESPY</strong><span class="cap">Nombre, eslogan, tono, historia y personaje, y su video animado en 2D.</span></li>
+      <li><button class="frame" type="button" data-yt="TLjHcX4UPHg" data-title="UniChef: Cheesecake de maracuyá"><img src="img/logros/unichef.jpg" alt="Cheesecake de maracuyá en un episodio de UniChef" loading="lazy"><span class="pi" aria-hidden="true"></span></button><span class="yr">2020</span><strong>Renovación de UniChef</strong><span class="cap">Dirigí, produje y edité el programa de cocina y lideré la renovación de su formato.</span></li>
+      <li><button class="frame" type="button" data-yt="CGccljx4QxQ" data-title="Suave, de Mauna: video lyric oficial"><img src="img/logros/suave.jpg" alt="Cuadro del video lyric de Suave con las letras animadas" loading="lazy"><span class="pi" aria-hidden="true"></span></button><span class="yr">2020</span><strong>Lanzamiento de «Suave», de Mauna</strong><span class="cap">Video lyric oficial con letras animadas, campaña en redes, entrevista en Telepacífico y estreno en plataformas.</span></li>
     </ol>
   </div>
 </section>
@@ -357,12 +362,12 @@ dialog::backdrop{background:rgba(6,14,28,.9)}
       <div class="media logo"><img src="img/espy-logo.png" alt="Logo de ESPY, la identidad corporativa que diseñé" loading="lazy"></div>
       <div class="txt-col">
         <p class="num">ago. 2022 – actual</p>
-        <h3>Ingeniero multimedia</h3>
-        <p class="when">ESPY S.A. E.S.P. | Yumbo | Prestación de servicios</p>
+        <h3>Webmaster e ingeniero multimedia</h3>
+        <p class="when">ESPY S.A. E.S.P. | Gestión de Tecnología desde jul. 2026 y Comunicaciones de ago. 2022 a jun. 2026</p>
         <ul>
-          <li>Diseñé la identidad corporativa completa: logo, paleta, patrón gráfico, eslogan y aplicaciones, en uso desde 2023 en web, uniformes, documentos y señalética.</li>
-          <li>Produzco videos animados, infografías y presentaciones en lenguaje claro para población vulnerable y adultos mayores.</li>
-          <li>Supervisé el diseño de la nueva web, la administro en WordPress y Elementor Pro, y construí con IA un tablero presupuestal y el directorio de la intranet.</li>
+          <li>Como webmaster administro el contenido y el diseño de la web, con los requisitos de transparencia (ITA), y de la intranet, y desarrollo con Claude y Gemini automatizaciones en Apps Script y Sheets y tableros de BI en tiempo real, como el control presupuestal y el estado del servicio de acueducto por barrios.</li>
+          <li>En Comunicaciones diseñé la identidad corporativa completa, en uso desde 2023 en web, uniformes, documentos y señalética.</li>
+          <li>Transmití en vivo las rendiciones de cuentas y convertí informes en presentaciones, infografías y videos en lenguaje claro para población vulnerable y adultos mayores.</li>
         </ul>
         <a href="https://espyumbo.com" target="_blank" rel="noopener">Ver la identidad en espyumbo.com</a>
       </div>
@@ -372,11 +377,11 @@ dialog::backdrop{background:rgba(6,14,28,.9)}
       <div class="txt-col">
         <p class="num">jun. 2024 – actual</p>
         <h3>Cofundador y Product Owner</h3>
-        <p class="when">Autómatas S.A.S.</p>
+        <p class="when">Autómatas S.A.S. | Agentes de IA y automatización</p>
         <ul>
-          <li>Creé a Clara, la agente virtual de ESPY: nombre, juegos de palabras y eslogan, tono de comunicación, historia y diseño del personaje.</li>
-          <li>Produje con Flow el video animado en 2D de su nacimiento, con el ciclo del agua en ESPY, dos plantas y personal de la empresa ilustrados, y lugares icónicos de Yumbo.</li>
-          <li>Levanto los requerimientos de los clientes para soluciones de IA y automatización, en conjunto con el equipo técnico.</li>
+          <li>Creé a Clara, la agente virtual de ESPY en web, WhatsApp y Telegram: naming, juegos de palabras y eslogan, tono de comunicación, narrativa y diseño del personaje.</li>
+          <li>Produje con Flow el video animado en 2D de su nacimiento, con el ciclo del agua en ESPY, plantas y personal de la empresa ilustrados y lugares icónicos de Yumbo, y coordiné su campaña de lanzamiento.</li>
+          <li>Levanto requerimientos y estructuro flujos de conversación para agentes de IA, junto con el equipo técnico.</li>
         </ul>
         <a href="https://www.automatas.co" target="_blank" rel="noopener">Conocer Autómatas</a>
       </div>
@@ -384,13 +389,13 @@ dialog::backdrop{background:rgba(6,14,28,.9)}
     <article class="scene">
       <div class="media"><button class="playbtn" type="button" data-yt="TLjHcX4UPHg" data-title="UniChef: Cheesecake de maracuyá"><img src="img/logros/unichef.jpg" alt="" loading="lazy"><span class="pi" aria-hidden="true"></span><span class="sr">Reproducir un episodio de UniChef</span></button></div>
       <div class="txt-col">
-        <p class="num">ene. 2016 – jun. 2024</p>
-        <h3>Productor audiovisual y diseñador independiente</h3>
-        <p class="when">JAVEGA | Marca propia | Proyectos independientes</p>
+        <p class="num">ene. 2016 – may. 2024</p>
+        <h3>Fundador y productor audiovisual</h3>
+        <p class="when">JAVEGA | Productora de foto, video y diseño | Marca propia</p>
         <ul>
           <li>Dirigí, produje y edité UniChef, programa de cocina en YouTube (2020), y lideré a un equipo de tres personas en la renovación del formato: guion, eslogan, intro animada, música, iluminación y planos.</li>
-          <li>Edité y animé en 48 horas el video lyric oficial de «Suave», de Mauna (2020), y gestioné su lanzamiento: campaña de expectativa, entrevista en Telepacífico, registro del artista en plataformas y estreno con registro de derechos.</li>
-          <li>Operé cámara en los segmentos Saludablemente de Tardes del Sol (Telepacífico) y en tres rodajes de videoclips, y produje e-learning para Eficacia y Ezenza (2020 – 2022).</li>
+          <li>Edité y animé el video lyric oficial de «Suave», de Mauna (2020), y gestioné su lanzamiento: campaña de expectativa, entrevista en Telepacífico, registro del artista en plataformas y estreno con registro de derechos.</li>
+          <li>Fui camarógrafo de los segmentos Saludablemente de Tardes del Sol (Telepacífico) y produje foto, video y diseño para más de 10 clientes.</li>
         </ul>
         <a href="#video">Ver los videos</a>
       </div>
@@ -405,8 +410,8 @@ dialog::backdrop{background:rgba(6,14,28,.9)}
         <h3>Ingeniero multimedia</h3>
         <p class="when">Alcaldías de Cali y Yumbo | Prestación de servicios</p>
         <ul>
-          <li>Secretaría de Paz y Cultura Ciudadana de Cali (ago. – dic. 2020 y jul. – sep. 2021): diseñé las presentaciones de rendición de cuentas de la Secretaría y de la Alcaldía y un libro con ilustraciones de niños, y produje videos que emitió Telepacífico.</li>
-          <li>Prensa y Comunicaciones de Yumbo (ago. 2021 – abr. 2022): diseñé piezas institucionales y contenidos para las pantallas internas, y realicé transmisiones en vivo con OBS y Wirecast.</li>
+          <li>Secretaría de Paz y Cultura Ciudadana de Cali (ago. – dic. 2020 y jul. – sep. 2021): diseñé las presentaciones de rendición de cuentas de la Secretaría y de la Alcaldía, diagramé un libro institucional ilustrado y produje videos que emitió Telepacífico.</li>
+          <li>Oficina de Prensa de Yumbo (ago. 2021 – abr. 2022): diseñé piezas, infografías y presentaciones institucionales, y dirigí desde el máster las transmisiones en vivo oficiales de la Alcaldía y del IMDERTY.</li>
         </ul>
       </div>
     </article>
@@ -421,11 +426,13 @@ dialog::backdrop{background:rgba(6,14,28,.9)}
       <div>
         <h3>Más experiencia</h3>
         <ul class="xl">
+          <li><span class="d">2026</span><strong>Diseñador independiente</strong><span class="t">Pizzaza: sistema de diseño a partir de su manual de marca y menú impreso y digital con fotos de producto.</span></li>
           <li><span class="d">feb. 2023 – nov. 2024</span><strong>Docente de diseño gráfico y producción audiovisual</strong><span class="t">Avant Garde, Yumbo. Docente por horas: clases prácticas con la suite Adobe, evaluadas con proyectos y entregables.</span></li>
-          <li><span class="d">abr. – jul. 2022</span><strong>Diseñador de contenidos de formación</strong><span class="t">Eficacia S.A., Cali. Contrato laboral: videos y animaciones para formación corporativa, guiones instruccionales, locución y módulos SCORM en Articulate Storyline.</span></li>
-          <li><span class="d">mar. – may. 2021</span><strong>Diseñador gráfico</strong><span class="t">Concepto Agencia de Medios y Mercadeo, Cali: piezas para redes e impresos, fotografía y video.</span></li>
-          <li><span class="d">2019 – 2020</span><strong>Asistente de la Dirección de I+D</strong><span class="t">Fundación Pro-Scientia: producción y posproducción de entrevistas en vivo y pregrabadas.</span></li>
-          <li><span class="d">2018</span><strong>Proyecto audiovisual pedagógico</strong><span class="t">Colegio Bautista de Yumbo: talleres de video y un cortometraje en inglés con estudiantes de grado décimo.</span></li>
+          <li><span class="d">abr. – jul. 2022</span><strong>Diseñador de contenidos de formación</strong><span class="t">Eficacia S.A., Cali. Contrato por obra o labor: rodajes en chroma key, edición y animación de cursos para marcas como Unilever, Alquería, Fanalca, Derco y Comfandi; guiones instruccionales, locución y módulos SCORM en Articulate Storyline. Como proveedor externo: e-learning (mar. – oct. 2020) y video corporativo (desde jul. 2026).</span></li>
+          <li><span class="d">mar. – may. 2021</span><strong>Diseñador gráfico</strong><span class="t">Concepto Agencia de Medios y Mercadeo, Cali: piezas para los clientes de la agencia y diseño editorial de la revista D'Feria.</span></li>
+          <li><span class="d">oct. 2019 – feb. 2020</span><strong>Asistente de la Dirección de I+D</strong><span class="t">Fundación Pro-Scientia: producción y posproducción de entrevistas en vivo y pregrabadas.</span></li>
+          <li><span class="d">jul. – dic. 2018</span><strong>Asesor pedagógico multimedia</strong><span class="t">Colegio Bautista de Yumbo: acompañé a estudiantes y docentes en la realización de un video en inglés.</span></li>
+          <li><span class="d">oct. 2017 – feb. 2018</span><strong>Práctica profesional</strong><span class="t">Universidad de San Buenaventura Cali: experiencia de realidad virtual 360° con Leap Motion para recorrer el campus, avalada como trabajo de grado.</span></li>
         </ul>
       </div>
       <div>
@@ -473,12 +480,13 @@ dialog::backdrop{background:rgba(6,14,28,.9)}
 <section class="final" id="hoja-de-vida" aria-labelledby="final-title">
   <div class="wrap">
     <h2 id="final-title" data-split>Hoja de vida y contacto</h2>
-    <p class="lead">Descarga la versión que corresponde a la vacante: diseño, video o formación.</p>
+    <p class="lead">Descarga la hoja de vida general o la versión enfocada en el tipo de cargo.</p>
     <div class="cvs">
+      <a class="cvcard main" href="cv/HV_Jhon_Alejandro_Vega_Ramirez.pdf" download><strong>Hoja de vida general</strong><span>Diseño de marca, producción audiovisual, e-learning y web con automatización, en una sola versión.</span><em>Descargar PDF</em></a>
       <a class="cvcard" href="cv/HV_Jhon_Alejandro_Vega_Ramirez_Diseno_Grafico.pdf" download><strong>Diseño y marca</strong><span>Para cargos de diseño gráfico, identidad de marca y mercadeo creativo.</span><em>Descargar PDF</em></a>
       <a class="cvcard" href="cv/HV_Jhon_Alejandro_Vega_Ramirez_Video.pdf" download><strong>Video y audiovisual</strong><span>Para edición, producción y comunicación audiovisual.</span><em>Descargar PDF</em></a>
       <a class="cvcard" href="cv/HV_Jhon_Alejandro_Vega_Ramirez_Formacion.pdf" download><strong>Formación y e-learning</strong><span>Para diseño instruccional, contenidos de formación y docencia.</span><em>Descargar PDF</em></a>
-      <a class="cvcard" href="cv/CV_Jhon_Alejandro_Vega_Ramirez_Video_Editor_EN.pdf" download lang="en"><strong>Video editor, in English</strong><span>For English-speaking video roles.</span><em>Download PDF</em></a>
+      <a class="cvcard" href="cv/CV_Jhon_Alejandro_Vega_Ramirez_EN.pdf" download lang="en"><strong>Résumé in English</strong><span>General version for English-speaking roles.</span><em>Download PDF</em></a>
     </div>
     <div class="links" id="contacto">
       <a href="https://wa.me/573001404327?text=Hola%20Alejandro,%20estoy%20viendo%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20escribirte." target="_blank" rel="noopener">WhatsApp <span>300 140 4327</span></a>

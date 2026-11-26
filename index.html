@@ -77,15 +77,6 @@ p{margin:0 0 1em}
 .hero .role{font:700 clamp(1.35rem,2.5vw,2.05rem)/1.2 "Inter Display","Inter",sans-serif;color:var(--mint);margin:20px 0 0;letter-spacing:-.01em}
 .sub{font-size:clamp(1.02rem,1.5vw,1.18rem);color:#C9D3E0;max-width:54ch;margin:22px 0 30px}
 .actions{display:flex;flex-wrap:wrap;gap:12px}
-.cam{position:relative;justify-self:end;width:min(100%,400px);aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#0d2140}
-.cam img{width:100%;height:118%;object-fit:cover;object-position:50% 20%;filter:saturate(1.05)}
-.corner{position:absolute;width:30px;height:30px;border:3px solid var(--mint)}
-.corner.a{top:14px;left:14px;border-right:0;border-bottom:0}
-.corner.b{top:14px;right:14px;border-left:0;border-bottom:0}
-.corner.c{bottom:14px;left:14px;border-right:0;border-top:0}
-.corner.d{bottom:14px;right:14px;border-left:0;border-top:0}
-.rec{position:absolute;top:22px;left:56px;font:600 .8rem/1 "Inter",sans-serif;color:#fff;display:flex;gap:6px;align-items:center;text-shadow:0 1px 4px rgba(0,0,0,.5)}
-.rec i{width:9px;height:9px;border-radius:50%;background:var(--playhead);animation:blink 1.2s steps(2,start) infinite}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:72px;border-top:1px solid rgba(255,255,255,.14)}
 .stat{padding:26px 22px 30px 0}
 .stat+.stat{padding-left:22px;border-left:1px solid rgba(255,255,255,.14)}
@@ -116,8 +107,7 @@ p{margin:0 0 1em}
 .motion .reel li{opacity:.35}
 .motion .reel li.on{opacity:1}
 .frame{aspect-ratio:16/10;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--panel);position:relative}
-.frame img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.reel li.on .frame img{transform:scale(1.05)}
+.frame img{width:100%;height:100%;object-fit:cover;transition:scale .6s}
 .frame.logo img{object-fit:contain;padding:14% 10%;background:#fff}
 .reel .yr{display:block;font:700 1.1rem/1 "Inter Display","Inter",sans-serif;color:var(--teal);margin:14px 0 6px;font-variant-numeric:tabular-nums}
 .reel strong{display:block;color:var(--ink);font-weight:600;line-height:1.3}
@@ -181,9 +171,9 @@ section.dark .sec-head p{color:#AFC0D4}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
 #design-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
 #photo-grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
-.card{border-radius:var(--r);overflow:hidden;background:#fff;border:1px solid var(--line);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.card{border-radius:var(--r);overflow:hidden;background:#fff;border:1px solid var(--line);transition:translate .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
 section.dark .card{background:#11264A;border-color:#1D3A66}
-.card:hover{transform:translateY(-6px);box-shadow:0 24px 40px -24px rgba(15,35,64,.45)}
+.card:hover{translate:0 -6px;box-shadow:0 24px 40px -24px rgba(15,35,64,.45)}
 .card button{all:unset;cursor:pointer;display:block;width:100%}
 .card button:focus-visible{outline:3px solid var(--mint);outline-offset:-3px}
 .thumb{aspect-ratio:16/9;background:#000;position:relative;overflow:hidden}
@@ -217,8 +207,8 @@ section.dark .txt span{color:#AFC0D4}
 .final h2{color:#fff;font-size:clamp(2.4rem,6vw,5rem);max-width:16ch}
 .final .lead{color:#C9D3E0;font-size:1.2rem;max-width:46ch;margin:22px 0 46px}
 .cvs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.cvcard{border:1.5px solid #2A4775;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;background:#11264A;text-decoration:none;color:#fff;transition:transform .3s,background .3s,border-color .3s}
-.cvcard:hover{transform:translateY(-6px);background:#173664;border-color:var(--mint);color:#fff}
+.cvcard{border:1.5px solid #2A4775;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;background:#11264A;text-decoration:none;color:#fff;transition:translate .3s,background .3s,border-color .3s}
+.cvcard:hover{translate:0 -6px;background:#173664;border-color:var(--mint);color:#fff}
 .cvcard strong{font:700 1.15rem/1.25 "Inter Display","Inter",sans-serif}
 .cvcard span{color:#AFC0D4;font-size:.93rem;line-height:1.45;flex:1}
 .cvcard em{font-style:normal;font-weight:600;color:var(--mint);font-size:.92rem}
@@ -259,7 +249,6 @@ dialog::backdrop{background:rgba(6,14,28,.9)}
 @media (max-width:900px){
   .hero{padding-top:calc(var(--head) + 36px)}
   .hero-grid,.reel-head,.sec-head{grid-template-columns:1fr;gap:28px}
-  .cam{justify-self:start;width:min(100%,300px)}
   .stats{grid-template-columns:1fr 1fr}
   .stat:nth-child(3){padding-left:0;border-left:0}
   .stat:nth-child(n+3){border-top:1px solid rgba(255,255,255,.14)}
@@ -276,18 +265,17 @@ dialog::backdrop{background:rgba(6,14,28,.9)}
   .brand span{display:none}
   .top nav a.cv{order:-1}
   .cvs{grid-template-columns:1fr}
-  .cam{width:200px}
 }
 /* Bento de proyectos */
 .reel{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(250px,25vw,380px);gap:18px}
 .reel::before,.reel-playhead{display:none}
-.reel li{position:relative;border-radius:20px;overflow:hidden;background:var(--ink-deep);isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(18px,2.2vw,30px);opacity:1!important;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
-.reel li:hover{transform:translateY(-6px);box-shadow:0 40px 70px -40px rgba(15,35,64,.6)}
+.reel li{position:relative;border-radius:20px;overflow:hidden;background:var(--ink-deep);isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(18px,2.2vw,30px);opacity:1!important;transition:translate .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.reel li:hover{translate:0 -6px;box-shadow:0 40px 70px -40px rgba(15,35,64,.6)}
 .reel li:nth-of-type(1),.reel li:nth-of-type(4){grid-column:span 7}
 .reel li:nth-of-type(2),.reel li:nth-of-type(3){grid-column:span 5}
 .reel .frame{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0;z-index:0;background:#0d2140}
-.reel .frame img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
-.reel li:hover .frame img,.reel li.on .frame img{transform:scale(1.06)}
+.reel .frame img{position:absolute;left:0;top:-7%;width:100%;height:114%;object-fit:cover;transition:scale 1.1s cubic-bezier(.2,.7,.2,1)}
+.reel li:hover .frame img{scale:1.06}
 .reel .frame.logo{background:#fff}
 .reel .frame.logo img{object-fit:contain;padding:10% 16% 30%;background:#fff}
 .reel li::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(6,14,28,.92) 0%,rgba(6,14,28,.45) 36%,rgba(6,14,28,0) 62%);pointer-events:none;z-index:1}
@@ -313,6 +301,105 @@ dialog::backdrop{background:rgba(6,14,28,.9)}
   .reel{grid-template-columns:1fr;grid-auto-rows:auto;overflow:visible}
   .reel li{grid-column:auto!important;aspect-ratio:4/3}
 }
+
+/* Hero en movimiento: muro con el trabajo */
+.hero{display:flex;flex-direction:column;isolation:isolate;background:var(--ink-deep);padding:calc(var(--head) + 64px) 0 0}
+.hero>.wrap{position:relative;z-index:4;width:100%}
+.hero-grid{display:block}
+.hero-grid>div{max-width:700px}
+.hero-fx{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;width:60vmax;aspect-ratio:1;will-change:transform}
+.orb.o1{left:-26vmax;top:-30vmax;background:radial-gradient(closest-side,rgba(125,211,200,.22),transparent);animation:drift1 18s ease-in-out infinite alternate}
+.orb.o2{right:-24vmax;top:-18vmax;background:radial-gradient(closest-side,rgba(64,132,214,.26),transparent);animation:drift2 23s ease-in-out infinite alternate}
+.orb.o3{left:8vw;bottom:-44vmax;background:radial-gradient(closest-side,rgba(20,160,140,.24),transparent);animation:drift3 27s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(16vw,14vh) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-14vw,20vh) scale(.9)}}
+@keyframes drift3{to{transform:translate(12vw,-16vh) scale(1.1)}}
+.gridfx{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 60% 55% at 22% 38%,#000,transparent 75%);mask-image:radial-gradient(ellipse 60% 55% at 22% 38%,#000,transparent 75%)}
+.wall{position:absolute;z-index:1;top:0;bottom:0;left:43%;right:-16%;pointer-events:none;perspective:1500px}
+.wall-3d{position:absolute;inset:-4% 0;display:flex;flex-direction:column;justify-content:center;gap:18px;transform:rotateX(10deg) rotateY(-16deg) rotateZ(-8deg);transform-origin:100% 50%}
+.wall .row{display:flex}
+.wall .lane{display:flex;flex:none;will-change:transform}
+.tile{flex:none;height:var(--th,192px);margin-right:18px;border-radius:14px;overflow:hidden;position:relative;background:#14305A;box-shadow:0 26px 50px -30px rgba(0,0,0,.9)}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile.v::before{content:"";position:absolute;left:10px;bottom:10px;width:30px;height:30px;border-radius:50%;background:var(--playhead)}
+.tile.v::after{content:"";position:absolute;left:22px;bottom:19px;border-left:10px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.still .wall .lane{animation:wall 80s linear infinite}
+.still .wall .row:nth-child(even) .lane{animation-direction:reverse;animation-duration:95s}
+@keyframes wall{to{transform:translateX(-50%)}}
+.hero-shade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(10,24,48,.97) 0%,rgba(10,24,48,.95) 40%,rgba(10,24,48,.84) 50%,rgba(10,24,48,.5) 60%,rgba(10,24,48,.1) 76%,rgba(10,24,48,.28) 100%),linear-gradient(0deg,var(--ink-deep) 0%,rgba(10,24,48,0) 32%),linear-gradient(180deg,rgba(10,24,48,.75) 0%,rgba(10,24,48,0) 20%)}
+.sub{margin:22px 0 22px}
+.disc{list-style:none;margin:0 0 30px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.disc li{font-weight:500;font-size:.92rem;line-height:1;padding:9px 14px;border-radius:999px;border:1px solid rgba(125,211,200,.34);color:#DDE6F0;background:rgba(125,211,200,.07)}
+.social{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.social a{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.2);color:#fff;background:rgba(255,255,255,.04);transition:background .25s,color .25s,border-color .25s,translate .3s cubic-bezier(.2,.7,.2,1)}
+.social a:hover{background:var(--mint);border-color:var(--mint);color:var(--ink);translate:0 -3px}
+.social a.aut:hover{background:#fff;border-color:#fff}
+.social svg{width:20px;height:20px}
+.social .aut img{width:30px;height:auto}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+footer .social{margin:0}
+footer .social a{width:40px;height:40px}
+.links a svg{width:20px;height:20px;flex:none;color:var(--mint)}
+.links a img{width:30px;height:auto;flex:none}
+.aut-mini{display:inline-block;width:30px;height:auto;vertical-align:-4px;margin-right:10px}
+
+/* Cintas cruzadas */
+.bands{position:relative;height:clamp(160px,15vw,220px);overflow:hidden;background:linear-gradient(180deg,var(--ink-deep) 50%,var(--paper) 50%)}
+.bands .marquee{position:absolute;left:-6%;right:-6%;top:50%;padding:16px 0}
+.bands .marquee:first-child{transform:translateY(-50%) rotate(-3deg);z-index:2;box-shadow:0 24px 40px -24px rgba(6,14,28,.7)}
+.bands .marquee.alt{transform:translateY(-50%) rotate(2.2deg);background:var(--mint);color:var(--ink)}
+.marquee.alt .mq span::after{background:var(--ink)}
+.still .mq.rev{animation-direction:reverse}
+
+/* Innovación e IA (Autómatas) */
+.ia{--pix:#78F850;position:relative;isolation:isolate;overflow:hidden;color:#fff;padding:clamp(90px,10vw,130px) 0;background:radial-gradient(900px 620px at 88% 8%,rgba(3,76,99,.9),transparent 70%),radial-gradient(760px 520px at 0% 100%,rgba(3,76,99,.55),transparent 70%),#04141F}
+.ia .pix{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(90,166,183,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(90,166,183,.07) 1px,transparent 1px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse 90% 80% at 62% 45%,#000 30%,transparent 85%);mask-image:radial-gradient(ellipse 90% 80% at 62% 45%,#000 30%,transparent 85%)}
+.ia-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(36px,5vw,80px);align-items:start}
+.ia-copy{position:sticky;top:calc(var(--head) + 48px)}
+.aut-brand{display:inline-flex;align-items:center;gap:18px;color:#fff;text-decoration:none;margin-bottom:34px}
+.aut-brand .iso{width:clamp(92px,9vw,124px);height:auto;animation:bob 4.6s ease-in-out infinite;filter:drop-shadow(0 16px 26px rgba(0,0,0,.5))}
+.aut-brand span{font:700 clamp(1.2rem,1.8vw,1.55rem)/1 "Inter Display","Inter",sans-serif;letter-spacing:.09em}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-2deg)}}
+.ia h2{color:#fff}
+.ia-copy p{color:#BFD3DB;font-size:1.08rem;max-width:44ch;margin:20px 0 30px}
+.ia .btn.primary{background:var(--pix);border-color:var(--pix);color:#04141F}
+.ia .btn.primary:hover{background:#fff;border-color:#fff}
+.ia-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ia-card{position:relative;overflow:hidden;border-radius:18px;padding:24px 24px 26px;background:rgba(6,32,46,.74);border:1px solid rgba(90,166,183,.26);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:border-color .3s,translate .4s cubic-bezier(.2,.7,.2,1)}
+.ia-card:hover{border-color:rgba(120,248,80,.55);translate:0 -4px}
+.ia-card::before{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%),rgba(120,248,80,.15),transparent 45%);opacity:0;transition:opacity .35s;pointer-events:none}
+.ia-card:hover::before{opacity:1}
+.ia-card .ic{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:rgba(120,248,80,.12);color:var(--pix);margin-bottom:18px}
+.ia-card .ic svg{width:24px;height:24px}
+.ia-card h3{color:#fff;font-size:1.22rem;line-height:1.2;margin-bottom:8px}
+.ia-card p{color:#B5CAD3;font-size:.97rem;line-height:1.55;margin:0}
+.ia-card.feat{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;padding:0}
+.ia-card.feat .shot{background:#E4F3FB;min-height:250px;overflow:hidden}
+.ia-card.feat .shot img{width:100%;height:100%;object-fit:cover;transition:scale .8s cubic-bezier(.2,.7,.2,1)}
+.ia-card.feat:hover .shot img{scale:1.05}
+.ia-card.feat .body{padding:26px}
+
+@media (max-width:900px){
+  .hero{padding-top:calc(var(--head) + 36px)}
+  .hero-grid{order:1}
+  .wall{order:2;position:relative;left:auto;right:auto;top:auto;bottom:auto;height:310px;margin-top:34px;perspective:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent)}
+  .wall-3d{inset:0 -40%;gap:12px;transform:rotate(-7deg);transform-origin:50% 50%}
+  .wall .row:nth-child(4){display:none}
+  .tile{--th:98px;margin-right:12px;border-radius:10px}
+  .tile.v::before{width:24px;height:24px;left:8px;bottom:8px}
+  .tile.v::after{left:17px;bottom:15px;border-left-width:8px;border-top-width:5px;border-bottom-width:5px}
+  .hero-shade{display:none}
+  .hero>.wrap:last-child{order:3}
+  .stats{margin-top:8px}
+  .ia-grid{grid-template-columns:1fr}
+  .ia-copy{position:static}
+}
+@media (max-width:620px){
+  .ia-cards{grid-template-columns:1fr}
+  .ia-card.feat{grid-template-columns:1fr}
+  .ia-card.feat .shot{aspect-ratio:16/9;min-height:0}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Jhon Alejandro Vega Ramírez", "alternateName": "Alejandro Vega", "jobTitle": "Ingeniero multimedia", "description": "Diseño de marca, producción audiovisual, contenidos de formación y gestión web con automatización mediante IA.", "url": "https://javegapro.github.io/", "image": "https://javegapro.github.io/cv/foto.jpg", "address": {"@type": "PostalAddress", "addressLocality": "Yumbo", "addressRegion": "Valle del Cauca", "addressCountry": "CO"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Universidad de San Buenaventura Cali"}, "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": "Professional Scrum Product Owner I (PSPO I)", "recognizedBy": {"@type": "Organization", "name": "Scrum.org"}, "url": "https://www.scrum.org/certificates/1267987"}], "knowsAbout": ["Diseño de marca", "Identidad corporativa", "Producción audiovisual", "Edición de video", "Diseño instruccional", "E-learning", "Articulate Storyline", "WordPress", "Google Apps Script", "Automatización con IA"], "knowsLanguage": ["es", "en"], "sameAs": ["https://www.linkedin.com/in/javegapro", "https://www.youtube.com/@javegapro", "https://instagram.com/javegapro"]}</script>
@@ -324,6 +411,7 @@ dialog::backdrop{background:rgba(6,14,28,.9)}
     <a class="brand" href="#">Alejandro Vega<span>, ingeniero multimedia</span></a>
     <nav aria-label="Secciones">
       <a href="#proyectos">Proyectos</a>
+      <a href="#ia">IA</a>
       <a href="#experiencia">Experiencia</a>
       <a href="#video">Video</a>
       <a href="#diseno">Diseño</a>
@@ -337,6 +425,9 @@ dialog::backdrop{background:rgba(6,14,28,.9)}
 
 <main>
 <section class="hero" aria-labelledby="hero-title">
+  <div class="hero-fx" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><div class="gridfx"></div></div>
+  <div class="wall" aria-hidden="true"><div class="wall-3d"><div class="row"></div><div class="row"></div><div class="row"></div><div class="row"></div></div></div>
+  <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap hero-grid">
     <div>
       <p class="kicker">Ingeniero Multimedia | Yumbo, Valle del Cauca</p>
@@ -345,16 +436,14 @@ dialog::backdrop{background:rgba(6,14,28,.9)}
       </h1>
       <p class="role"><span class="sr">Productor audiovisual, diseñador de identidad de marca, diseñador de contenidos de formación, webmaster y automatización con IA</span><span class="rot" aria-hidden="true"><span class="rw">Productor audiovisual</span><span class="rw">Diseñador de identidad de marca</span><span class="rw">Diseñador de contenidos de formación</span><span class="rw">Webmaster y automatización con IA</span></span></p>
       <p class="sub">Más de seis años de experiencia en producción audiovisual, diseño de marca, contenidos de formación y gestión web con automatización mediante IA. Diseñé la identidad corporativa de ESPY, creé a Clara, su agente virtual, y he producido trabajos emitidos en Telepacífico.</p>
+      <ul class="disc" aria-label="Lo que hago"><li>Diseño</li><li>Marketing</li><li>Creatividad</li><li>Audiovisual</li><li>Tecnología digital</li><li>Inteligencia artificial</li></ul>
       <div class="actions">
         <a class="btn primary magnet" href="cv/HV_Jhon_Alejandro_Vega_Ramirez.pdf" download>Descargar hoja de vida</a>
         <button class="btn ghost magnet" type="button" data-yt="ntMooW2DwVw" data-title="Showreel"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>Ver showreel</button>
       </div>
+      <div class="social" aria-label="Redes"><a href="https://wa.me/573001404327?text=Hola%20Alejandro,%20estoy%20viendo%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20escribirte." target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg></a><a href="https://linkedin.com/in/javegapro" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.48 2.48 0 1 1-4.96 0 2.48 2.48 0 0 1 4.96 0zM.22 8h4.56v14H.22V8zm7.5 0h4.37v1.92h.06c.61-1.15 2.1-2.36 4.32-2.36 4.62 0 5.47 3.04 5.47 7V22h-4.56v-6.6c0-1.57-.03-3.6-2.2-3.6-2.2 0-2.54 1.72-2.54 3.49V22H7.72V8z"/></svg></a><a href="https://www.youtube.com/@javegapro" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a><a href="https://instagram.com/javegapro" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a><a class="aut" href="https://www.automatas.co" target="_blank" rel="noopener" aria-label="Autómatas" title="Autómatas"><img src="img/automatas-isotipo.png" alt="" width="34" height="21"></a></div>
     </div>
-    <figure class="cam" style="margin:0">
-      <img src="cv/foto.jpg" alt="Retrato de Jhon Alejandro Vega Ramírez" width="400" height="500">
-      <span class="corner a"></span><span class="corner b"></span><span class="corner c"></span><span class="corner d"></span>
-      <span class="rec" aria-hidden="true"><i></i>REC</span>
-    </figure>
+
   </div>
   <div class="wrap">
     <div class="stats">
@@ -366,10 +455,16 @@ dialog::backdrop{background:rgba(6,14,28,.9)}
   </div>
 </section>
 
+<div class="bands" aria-hidden="true">
 <div class="marquee" aria-hidden="true"><div class="mq">
-  <span>Identidad de marca</span><span>Edición de video</span><span>Motion graphics</span><span>E-learning</span><span>Fotografía</span><span>Personajes y agentes de IA</span>
-  <span>Identidad de marca</span><span>Edición de video</span><span>Motion graphics</span><span>E-learning</span><span>Fotografía</span><span>Personajes y agentes de IA</span>
+  <span>Diseño de marca</span><span>Marketing</span><span>Creatividad</span><span>Producción audiovisual</span><span>Motion graphics</span><span>E-learning</span><span>Tecnología digital</span><span>Inteligencia artificial</span>
+  <span>Diseño de marca</span><span>Marketing</span><span>Creatividad</span><span>Producción audiovisual</span><span>Motion graphics</span><span>E-learning</span><span>Tecnología digital</span><span>Inteligencia artificial</span>
 </div></div>
+<div class="marquee alt" aria-hidden="true"><div class="mq rev">
+  <span>Diseño de marca</span><span>Marketing</span><span>Creatividad</span><span>Producción audiovisual</span><span>Motion graphics</span><span>E-learning</span><span>Tecnología digital</span><span>Inteligencia artificial</span>
+  <span>Diseño de marca</span><span>Marketing</span><span>Creatividad</span><span>Producción audiovisual</span><span>Motion graphics</span><span>E-learning</span><span>Tecnología digital</span><span>Inteligencia artificial</span>
+</div></div>
+</div>
 
 <section class="reel-sec" id="proyectos" aria-labelledby="reel-title">
   <div class="wrap">
@@ -384,6 +479,28 @@ dialog::backdrop{background:rgba(6,14,28,.9)}
       <li><button class="frame" type="button" data-yt="TLjHcX4UPHg" data-title="UniChef: Cheesecake de maracuyá"><img src="img/logros/unichef.jpg" alt="Cheesecake de maracuyá en un episodio de UniChef" loading="lazy"><span class="pi" aria-hidden="true"></span></button><span class="yr">2020</span><strong>Renovación de UniChef</strong><span class="cap">Dirigí, produje y edité el programa de cocina y lideré la renovación de su formato.</span></li>
       <li><button class="frame" type="button" data-yt="CGccljx4QxQ" data-title="Suave, de Mauna: video lyric oficial"><img src="img/logros/suave.jpg" alt="Cuadro del video lyric de Suave con las letras animadas" loading="lazy"><span class="pi" aria-hidden="true"></span></button><span class="yr">2020</span><strong>Lanzamiento de «Suave», de Mauna</strong><span class="cap">Video lyric oficial con letras animadas, campaña en redes, entrevista en Telepacífico y estreno en plataformas.</span></li>
     </ol>
+  </div>
+</section>
+
+<section class="ia" id="ia" aria-labelledby="ia-title">
+  <canvas class="pix" aria-hidden="true"></canvas>
+  <div class="wrap ia-grid">
+    <div class="ia-copy">
+      <a class="aut-brand" href="https://www.automatas.co" target="_blank" rel="noopener" aria-label="Autómatas, sitio web"><img class="iso" src="img/automatas-isotipo.png" alt="" width="220" height="135"><span aria-hidden="true">AUTÓMATAS</span></a>
+      <h2 id="ia-title" data-split>Innovación e IA</h2>
+      <p>Soy cofundador y Product Owner de Autómatas, donde creamos agentes de IA y automatizaciones para empresas. Uno creatividad y tecnología: le doy personaje, tono y narrativa a los agentes, y automatizo procesos con Claude y Gemini.</p>
+      <a class="btn primary magnet" href="https://www.automatas.co" target="_blank" rel="noopener">Conocer Autómatas</a>
+    </div>
+    <div class="ia-cards">
+      <article class="ia-card feat">
+        <div class="shot"><img src="img/logros/clara.jpg" alt="Clara, la agente virtual de ESPY" loading="lazy"></div>
+        <div class="body"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/><path d="M12 8l1 2.2 2.2 1-2.2 1-1 2.2-1-2.2-2.2-1 2.2-1z"/></svg></span><h3>Agentes de IA</h3><p>Creé a Clara, la agente virtual de ESPY en web, WhatsApp y Telegram: nombre, eslogan, tono, narrativa y personaje. Levanto requerimientos y estructuro flujos de conversación con el equipo técnico.</p></div>
+      </article>
+      <article class="ia-card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="M16 10.5l5-3v9l-5-3"/><path d="M8.5 9.5v5l4-2.5z"/></svg></span><h3>Video con IA generativa</h3><p>Produje con Flow el video animado en 2D del nacimiento de Clara y coordiné su campaña de lanzamiento.</p></article>
+      <article class="ia-card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.8"/><path d="M6.5 10v2.5a3 3 0 0 0 3 3H14"/><path d="M12 13.5l2 2-2 2"/></svg></span><h3>Automatización</h3><p>Flujos en Google Apps Script y Sheets para procesos de la ESPY, construidos con Claude y Gemini.</p></article>
+      <article class="ia-card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><rect x="5" y="11" width="3.4" height="7" rx=".8"/><rect x="10.3" y="5" width="3.4" height="13" rx=".8"/><rect x="15.6" y="13" width="3.4" height="5" rx=".8"/></svg></span><h3>Tableros de BI en tiempo real</h3><p>Control presupuestal y estado del servicio de acueducto por barrios.</p></article>
+      <article class="ia-card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.6"/><path d="M3 9h18"/><path d="M7 14h6M7 17h10"/></svg></span><h3>Web e intranet</h3><p>Administro la web de la ESPY en WordPress y Elementor Pro, con los requisitos de transparencia (ITA), y su intranet.</p></article>
+    </div>
   </div>
 </section>
 
@@ -412,7 +529,7 @@ dialog::backdrop{background:rgba(6,14,28,.9)}
       <div class="txt-col">
         <p class="num">jun. 2024 – actual</p>
         <h3>Cofundador y Product Owner</h3>
-        <p class="when">Autómatas S.A.S. | Agentes de IA y automatización</p>
+        <p class="when"><img class="aut-mini" src="img/automatas-isotipo.png" alt="" width="30" height="18">Autómatas S.A.S. | Agentes de IA y automatización</p>
         <ul>
           <li>Creé a Clara, la agente virtual de ESPY en web, WhatsApp y Telegram: naming, juegos de palabras y eslogan, tono de comunicación, narrativa y diseño del personaje.</li>
           <li>Produje con Flow el video animado en 2D de su nacimiento, con el ciclo del agua en ESPY, plantas y personal de la empresa ilustrados y lugares icónicos de Yumbo, y coordiné su campaña de lanzamiento.</li>
@@ -524,16 +641,17 @@ dialog::backdrop{background:rgba(6,14,28,.9)}
       <a class="cvcard" href="cv/CV_Jhon_Alejandro_Vega_Ramirez_EN.pdf" download lang="en"><strong>Résumé in English</strong><span>General version for English-speaking roles.</span><em>Download PDF</em></a>
     </div>
     <div class="links" id="contacto">
-      <a href="https://wa.me/573001404327?text=Hola%20Alejandro,%20estoy%20viendo%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20escribirte." target="_blank" rel="noopener">WhatsApp <span>300 140 4327</span></a>
-      <a href="https://linkedin.com/in/javegapro" target="_blank" rel="noopener">LinkedIn <span>/in/javegapro</span></a>
-      <a href="https://www.youtube.com/@javegapro" target="_blank" rel="noopener">YouTube <span>@javegapro</span></a>
-      <a href="https://instagram.com/javegapro" target="_blank" rel="noopener">Instagram <span>@javegapro</span></a>
+      <a href="https://wa.me/573001404327?text=Hola%20Alejandro,%20estoy%20viendo%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20escribirte." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg>WhatsApp <span>300 140 4327</span></a>
+      <a href="https://linkedin.com/in/javegapro" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.48 2.48 0 1 1-4.96 0 2.48 2.48 0 0 1 4.96 0zM.22 8h4.56v14H.22V8zm7.5 0h4.37v1.92h.06c.61-1.15 2.1-2.36 4.32-2.36 4.62 0 5.47 3.04 5.47 7V22h-4.56v-6.6c0-1.57-.03-3.6-2.2-3.6-2.2 0-2.54 1.72-2.54 3.49V22H7.72V8z"/></svg>LinkedIn <span>/in/javegapro</span></a>
+      <a href="https://www.youtube.com/@javegapro" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>YouTube <span>@javegapro</span></a>
+      <a href="https://instagram.com/javegapro" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram <span>@javegapro</span></a>
+      <a href="https://www.automatas.co" target="_blank" rel="noopener"><img src="img/automatas-isotipo.png" alt="" width="30" height="18">Autómatas <span>automatas.co</span></a>
     </div>
     <p class="more">También puedes ver la <a href="cv/">hoja de vida en línea</a>.</p>
   </div>
 </section>
 </main>
-<footer><div class="wrap">© 2026 Jhon Alejandro Vega Ramírez. Yumbo, Valle del Cauca.</div></footer>
+<footer><div class="wrap"><span>© 2026 Jhon Alejandro Vega Ramírez. Yumbo, Valle del Cauca.</span><div class="social" aria-label="Redes"><a href="https://wa.me/573001404327?text=Hola%20Alejandro,%20estoy%20viendo%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20escribirte." target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg></a><a href="https://linkedin.com/in/javegapro" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.48 2.48 0 1 1-4.96 0 2.48 2.48 0 0 1 4.96 0zM.22 8h4.56v14H.22V8zm7.5 0h4.37v1.92h.06c.61-1.15 2.1-2.36 4.32-2.36 4.62 0 5.47 3.04 5.47 7V22h-4.56v-6.6c0-1.57-.03-3.6-2.2-3.6-2.2 0-2.54 1.72-2.54 3.49V22H7.72V8z"/></svg></a><a href="https://www.youtube.com/@javegapro" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a><a href="https://instagram.com/javegapro" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a><a class="aut" href="https://www.automatas.co" target="_blank" rel="noopener" aria-label="Autómatas" title="Autómatas"><img src="img/automatas-isotipo.png" alt="" width="34" height="21"></a></div></div></footer>
 
 <dialog id="player" aria-label="Reproductor de video">
   <div class="dlg"><button class="close" type="button" data-close>Cerrar</button><div class="player"><iframe title="Video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div></div>
@@ -602,6 +720,29 @@ TRACKS.forEach(([t, g, f]) => tr.append(el(`<div class="track"><span class="eq" 
 tr.addEventListener("play", (e) => { document.querySelectorAll(".track audio").forEach((a) => { if (a !== e.target) a.pause(); }); e.target.closest(".track").classList.add("playing"); }, true);
 ["pause", "ended"].forEach((ev) => tr.addEventListener(ev, (e) => e.target.closest(".track").classList.remove("playing"), true));
 
+
+// Hero media wall: the work itself, in motion
+const ytThumb = (id) => `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
+const tile = (src, ar, video) => ({ src, ar, video });
+const LOGROS = ["clara", "espy", "unichef", "suave"].map((n) => tile(`img/logros/${n}.jpg`, 16 / 9));
+const VIDS = VIDEOS.map(([id]) => tile(ytThumb(id), 16 / 9, true));
+const DES = DESIGN.map(([s]) => tile(`img/diseno/${s}-sm.jpg`, s === "jdmaray" || s === "homecare" ? 720 / 274 : 1));
+const PH_A = PHOTOS.map(([, ids]) => tile(wix(ids[0], 360, 450, "fill"), 4 / 5));
+const PH_B = PHOTOS.filter(([, ids]) => ids.length > 1).map(([, ids]) => tile(wix(ids[1], 480, 320, "fill"), 3 / 2));
+const WALL = [
+  [LOGROS[0], VIDS[0], LOGROS[1], VIDS[1], LOGROS[2], VIDS[2], LOGROS[3], VIDS[3]],
+  DES,
+  PH_A,
+  [VIDS[4], PH_B[0], VIDS[5], PH_B[1], VIDS[6], PH_B[2], VIDS[7], PH_B[3], PH_B[4]].filter(Boolean)
+];
+document.querySelectorAll(".wall .row").forEach((row, r) => {
+  const html = WALL[r].map((t) => `<span class="tile${t.video ? " v" : ""}" style="aspect-ratio:${t.ar.toFixed(4)}"><img src="${t.src}" alt="" decoding="async" onerror="this.style.opacity=0"></span>`).join("");
+  row.innerHTML = `<div class="lane">${html}${html}</div>`;
+});
+
+// Spotlight that follows the pointer on the IA cards
+document.querySelectorAll(".ia-card").forEach((c) => c.addEventListener("pointermove", (e) => { const r = c.getBoundingClientRect(); c.style.setProperty("--mx", `${e.clientX - r.left}px`); c.style.setProperty("--my", `${e.clientY - r.top}px`); }));
+
 // Video player and image viewer
 const player = document.getElementById("player"), frame = player.querySelector("iframe");
 const openVideo = (id, title) => { frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`; frame.title = title || "Video"; player.showModal(); };
@@ -635,6 +776,32 @@ addEventListener("scroll", onScroll, { passive: true }); onScroll();
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const motion = !reduce && window.gsap && window.ScrollTrigger;
 document.documentElement.classList.add(motion ? "motion" : "still");
+
+// Pixel matrix behind "Innovación e IA": cells light up on their own and under the pointer
+const pix = document.querySelector(".ia .pix");
+if (pix && !reduce && pix.getContext) {
+  const ctx = pix.getContext("2d"), S = 22, G = 5, lit = new Map();
+  let w = 0, h = 0, cols = 1, rows = 1, run = false, last = 0;
+  const size = () => { const r = pix.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); w = r.width; h = r.height; pix.width = Math.round(w * d); pix.height = Math.round(h * d); ctx.setTransform(d, 0, 0, d, 0, 0); cols = Math.max(1, Math.ceil(w / S)); rows = Math.max(1, Math.ceil(h / S)); lit.clear(); };
+  const light = (i, v) => lit.set(i, Math.max(v, lit.get(i) || 0));
+  const tick = (t) => {
+    if (!run) return;
+    requestAnimationFrame(tick);
+    if (t - last < 55) return;
+    last = t;
+    for (let k = 0; k < 4; k++) light((Math.random() * cols * rows) | 0, .45 + Math.random() * .55);
+    ctx.clearRect(0, 0, w, h);
+    lit.forEach((v, i) => {
+      ctx.fillStyle = `rgba(120,248,80,${(v * .55).toFixed(3)})`;
+      ctx.fillRect((i % cols) * S + G / 2, ((i / cols) | 0) * S + G / 2, S - G, S - G);
+      v -= .022; v > 0 ? lit.set(i, v) : lit.delete(i);
+    });
+  };
+  size();
+  addEventListener("resize", size);
+  pix.parentElement.addEventListener("pointermove", (e) => { const r = pix.getBoundingClientRect(), x = ((e.clientX - r.left) / S) | 0, y = ((e.clientY - r.top) / S) | 0; if (x >= 0 && x < cols && y >= 0 && y < rows) light(y * cols + x, 1); });
+  new IntersectionObserver(([e]) => { const was = run; run = e.isIntersecting; if (run && !was) requestAnimationFrame(tick); }).observe(pix);
+}
 if (motion) {
   gsap.registerPlugin(ScrollTrigger);
 
@@ -652,8 +819,9 @@ if (motion) {
     .from(".hero h1 .w", { yPercent: 115, duration: 1, stagger: .06 }, "-=.3")
     .from(".rot", { yPercent: 115, opacity: 0, duration: .8 }, "<.2")
     .from(".sub, .actions", { y: 26, opacity: 0, duration: .8, stagger: .12 }, "-=.6")
-    .from(".cam", { clipPath: "inset(50% 50% 50% 50% round 14px)", duration: 1.2, ease: "expo.inOut" }, .2)
-    .from(".cam .corner", { scale: 1.8, opacity: 0, duration: .5, stagger: .07 }, "-=.3")
+    .from(".disc li", { y: 14, opacity: 0, duration: .5, stagger: .05, clearProps: "transform,opacity" }, "-=.45")
+    .from(".social a", { y: 14, opacity: 0, duration: .5, stagger: .05, clearProps: "transform,opacity" }, "-=.35")
+    .from(".wall", { opacity: 0, scale: 1.12, duration: 2, ease: "expo.out" }, 0)
     .from(".stat", { y: 30, opacity: 0, duration: .7, stagger: .08 }, "-=.6");
   document.querySelectorAll("[data-count]").forEach((n) => {
     const o = { v: 0 }, pre = n.dataset.prefix || "", suf = n.dataset.suffix || "";
@@ -666,29 +834,39 @@ if (motion) {
   const rot = gsap.timeline({ repeat: -1, delay: 2.4 });
   rw.forEach((w, i) => { const next = rw[(i + 1) % rw.length]; rot.to(w, { yPercent: -110, duration: .6, ease: "power3.inOut" }, "+=1.6").fromTo(next, { yPercent: 110 }, { yPercent: 0, duration: .6, ease: "power3.inOut", immediateRender: false }, "<"); });
 
-  // Portrait drifts slower than the page
-  gsap.to(".cam img", { yPercent: -12, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+  // Media wall: rows run in opposite directions; scrolling pushes them and lifts the wall
+  const loops = [];
+  const loop = (target, dur, back) => { const t = back ? gsap.fromTo(target, { xPercent: -50 }, { xPercent: 0, duration: dur, ease: "none", repeat: -1 }) : gsap.to(target, { xPercent: -50, duration: dur, ease: "none", repeat: -1 }); t.totalTime(dur * 40); loops.push(t); return t; };
+  const wallLoops = gsap.utils.toArray(".wall .lane").map((t, i) => loop(t, 70 + i * 12, i % 2 === 1));
+  gsap.to(".wall", { yPercent: -8, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+  gsap.to(".hero-grid", { y: -60, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+  ScrollTrigger.create({ trigger: ".hero", start: "top bottom", end: "bottom top", onToggle: (st) => wallLoops.forEach((t) => (st.isActive ? t.resume() : t.pause())) });
 
-  // Marquee speeds up with scroll velocity
-  const mq = gsap.to(".mq", { xPercent: -50, duration: 32, ease: "none", repeat: -1 });
-  ScrollTrigger.create({ onUpdate: (s) => { const v = Math.min(5, 1 + Math.abs(s.getVelocity()) / 350); gsap.to(mq, { timeScale: s.direction < 0 ? -v : v, duration: .3, overwrite: true }); gsap.to(mq, { timeScale: s.direction < 0 ? -1 : 1, duration: 1.2, delay: .3 }); } });
+  // Crossed bands; bands and wall speed up with scroll velocity
+  loop(".mq:not(.rev)", 32); loop(".mq.rev", 36, true);
+  ScrollTrigger.create({ onUpdate: (s) => { const v = Math.min(5, 1 + Math.abs(s.getVelocity()) / 350), d = s.direction < 0 ? -1 : 1; loops.forEach((t) => { gsap.to(t, { timeScale: d * v, duration: .3, overwrite: true }); gsap.to(t, { timeScale: d, duration: 1.2, delay: .3 }); }); } });
 
   // Projects: tiles rise in one after another
-  gsap.from(".reel li", { y: 70, opacity: 0, duration: 1, ease: "power3.out", stagger: .12, scrollTrigger: { trigger: ".reel", start: "top 82%" } });
+  gsap.from(".reel li", { y: 70, opacity: 0, duration: 1, ease: "power3.out", stagger: .12, clearProps: "transform,opacity", scrollTrigger: { trigger: ".reel", start: "top 82%" } });
+  gsap.utils.toArray(".reel li").forEach((li) => { const img = li.querySelector(".frame img"); if (img) gsap.fromTo(img, { yPercent: -5 }, { yPercent: 5, ease: "none", scrollTrigger: { trigger: li, start: "top bottom", end: "bottom top", scrub: true } }); });
+
+  // Innovación e IA: logo lands, cards rise
+  gsap.from(".aut-brand", { y: 30, opacity: 0, duration: .9, ease: "power3.out", clearProps: "transform,opacity", scrollTrigger: { trigger: ".ia", start: "top 75%" } });
+  gsap.from(".ia-card", { y: 44, opacity: 0, duration: .8, ease: "power3.out", stagger: .09, clearProps: "transform,opacity", scrollTrigger: { trigger: ".ia-cards", start: "top 85%" } });
 
   // Scenes: stacked cards that rise in, with the image wiping open
   gsap.utils.toArray(".scene").forEach((s) => {
-    gsap.from(s, { y: 60, opacity: 0, duration: .9, ease: "power3.out", scrollTrigger: { trigger: s, start: "top 88%" } });
+    gsap.from(s, { y: 60, opacity: 0, duration: .9, ease: "power3.out", clearProps: "transform,opacity", scrollTrigger: { trigger: s, start: "top 88%" } });
     gsap.from(s.querySelector(".media"), { clipPath: "inset(0 0 100% 0 round 12px)", duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: s, start: "top 80%" } });
   });
 
   // Galleries: cards cut in like edits
   gsap.set(".card", { opacity: 0, y: 50 });
-  ScrollTrigger.batch(".card", { start: "top 92%", once: true, onEnter: (b) => gsap.to(b, { opacity: 1, y: 0, duration: .8, ease: "power3.out", stagger: .07 }) });
+  ScrollTrigger.batch(".card", { start: "top 92%", once: true, onEnter: (b) => gsap.to(b, { opacity: 1, y: 0, duration: .8, ease: "power3.out", stagger: .07, clearProps: "transform,opacity" }) });
   gsap.from(".track", { x: -30, opacity: 0, stagger: .08, duration: .6, scrollTrigger: { trigger: "#tracks", start: "top 85%" } });
   gsap.from(".xl li", { y: 24, opacity: 0, stagger: .05, duration: .6, ease: "power3.out", scrollTrigger: { trigger: ".xp", start: "top 85%" } });
-  gsap.from(".cvcard", { y: 50, opacity: 0, stagger: .1, duration: .8, ease: "power3.out", scrollTrigger: { trigger: ".cvs", start: "top 88%" } });
-  gsap.from(".links a", { y: 20, opacity: 0, stagger: .06, duration: .6, scrollTrigger: { trigger: ".links", start: "top 92%" } });
+  gsap.from(".cvcard", { y: 50, opacity: 0, stagger: .1, duration: .8, ease: "power3.out", clearProps: "transform,opacity", scrollTrigger: { trigger: ".cvs", start: "top 88%" } });
+  gsap.from(".links a", { y: 20, opacity: 0, stagger: .06, duration: .6, clearProps: "transform,opacity", scrollTrigger: { trigger: ".links", start: "top 92%" } });
 
   // Magnetic buttons
   if (matchMedia("(pointer: fine)").matches) {

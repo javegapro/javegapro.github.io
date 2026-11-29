@@ -14,28 +14,68 @@
   const debounce = (fn, ms) => { let t; return () => { clearTimeout(t); t = setTimeout(fn, ms); }; };
   const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.2v13.6L19 12z"/></svg>';
 
+  /* Minúscula inicial en los pies de foto, salvo nombres propios de fechas */
+  const lc1 = (k) => (/^(Día|Semana)\b/.test(k) ? k : k.charAt(0).toLowerCase() + k.slice(1));
+  /* [id, título, etiqueta, segundo de inicio, canal] */
   const VIDEOS = [
-    ["ntMooW2DwVw", "Showreel 2019", "Dirección, cámara, color y posproducción", 4],
-    ["CGccljx4QxQ", "Suave, de Mauna: video lyric oficial", "Edición y letras animadas, 2020", 25],
-    ["TLjHcX4UPHg", "UniChef: cheesecake de maracuyá", "Dirección, producción y edición, 2020", 40],
-    ["SRH1ImvnXFI", "UniChef: pamplona de cerdo", "Dirección, producción y edición, 2020", 45],
-    ["rtvkiEu0xyo", "UniChef: postre de pan", "Dirección, producción y edición, 2020", 40],
-    ["3GLjAoBXZV8", "Desnúdame, de Alejo Djoy: detrás de cámaras", "Cámara y edición, 2019", 15],
-    ["kZLIan0Hr-E", "Prueba de color: La reina de la noche", "Etalonaje, 2019", 2],
-    ["NsDssGC4P4o", "Photoshop desde cero", "Clase en video, proyecto personal", 60]
+    ["ntMooW2DwVw", "Showreel 2019", "Dirección, cámara, color y posproducción", 4, "cine"],
+    ["CGccljx4QxQ", "Suave, de Mauna: video lyric oficial", "Edición y letras animadas, 2020", 25, "musica"],
+    ["TLjHcX4UPHg", "UniChef: cheesecake de maracuyá", "Dirección, producción y edición, 2020", 40, "prog"],
+    ["SRH1ImvnXFI", "UniChef: pamplona de cerdo", "Dirección, producción y edición, 2020", 45, "prog"],
+    ["rtvkiEu0xyo", "UniChef: postre de pan", "Dirección, producción y edición, 2020", 40, "prog"],
+    ["3GLjAoBXZV8", "Desnúdame, de Alejo Djoy: detrás de cámaras", "Cámara y edición, 2019", 15, "musica"],
+    ["kZLIan0Hr-E", "Prueba de color: La reina de la noche", "Etalonaje, 2019", 2, "cine"],
+    ["NsDssGC4P4o", "Photoshop desde cero #2", "Clase en video, proyecto personal", 60, "form"],
+    ["0ivRf3-IvGs", "Proyecto Clara: identidad y avatar con IA generativa", "Autómatas, 2026", 4, "marca"],
+    ["B7iUYOv2XQw", "Conoce a Clara, la asistente virtual de ESPY", "Lanzamiento de Clara en el canal de ESPY", 2, "marca"],
+    ["TmRKqQMjqiA", "ESPY: rendición de cuentas, vigencia 2025", "Transmisión en vivo: escenas, gráficos, cámara y luces", 240, "inst"],
+    ["_uPx7JKZpLw", "ESPY: rendición de cuentas, vigencia 2023", "Transmisión en vivo: escenas, gráficos, cámara y luces", 240, "inst"],
+    ["3NaELNBsjUQ", "Taller exprés de edición y montaje audiovisual", "Taller en video", 30, "form"],
+    ["Ifz6yd6d4tE", "Photoshop desde cero #1", "Clase en video, proyecto personal", 60, "form"],
+    ["Py1sk1hVJ4M", "En vivo Pro", "Taller en video", 30, "form"],
+    ["pzhSR3ZcB3Q", "Tráiler: Elefante", "Tráiler y montaje", 3, "cine"],
+    ["NYyrVZ-teqY", "Dead Space", "Tráiler y montaje", 3, "cine"],
+    ["4z0d3nMIUcE", "Promocional", "Video promocional", 3, "cine"],
+    ["sVW3wUI8H4o", "Slowmo", "Cámara lenta", 2, "cine"]
   ];
+  const CHANNELS = [["cine", "Reel y cine"], ["marca", "Marca e IA"], ["inst", "En vivo para ESPY"], ["musica", "Música"], ["prog", "Programas"], ["form", "Talleres y clases"]];
+  /* Diseño: [archivo, cliente, pieza, ancho, alto, grupo]. Si el archivo empieza por 14f4fb_, viene de la web anterior en Wix. */
   const DESIGN = [
-    ["cali-encuentro", "Alcaldía de Cali", "Invitación a un encuentro cultural", 720, 720],
-    ["jdmaray", "Jdmaray Cali SPA", "Banner web", 720, 274],
-    ["koala", "Koala con gafas y pipa", "Ilustración vectorial", 720, 720],
-    ["sulmajafra", "Sulmajafra", "Logo", 720, 720],
-    ["yumbo-tuberculosis", "Alcaldía de Yumbo", "Pieza para un conversatorio de salud", 720, 720],
-    ["another-reality", "Another Reality VR", "Logo", 720, 720],
-    ["homecare", "Homecare Ebenezer", "Banner web", 720, 274],
-    ["agua-marina", "Agua Marina Esthetic", "Pieza para redes", 720, 720],
-    ["virtuosa", "Virtuosa", "Pieza promocional", 720, 720],
-    ["logo-navideno", "Logo navideño", "Identidad de temporada", 720, 720]
+    ["14f4fb_e4980bcfeac243b18264cd2ef19cd112~mv2.jpg", "La Ruta del Sabor", "Logo", 600, 600, "marca"],
+    ["14f4fb_a7e1f5cb45b548fbb4e93a9a44d5b7cd~mv2.jpg", "Licores del Pacífico", "Promoción de Redds", 600, 600, "redes"],
+    ["cali-encuentro", "Alcaldía de Cali", "Invitación a un encuentro cultural", 720, 720, "publico"],
+    ["jdmaray", "Jdmaray Cali SPA", "Banner web", 720, 274, "web"],
+    ["14f4fb_26e9c6b77d6843feba0ee535ffa4c435~mv2.jpg", "D'Feria", "Pieza para redes", 600, 600, "redes"],
+    ["koala", "Koala con gafas y pipa", "Ilustración vectorial", 720, 720, "web"],
+    ["sulmajafra", "Sulmajafra", "Logo", 720, 720, "marca"],
+    ["14f4fb_ae9355143c0343b8a128e153b8f81e50~mv2.png", "Todorganic", "Pieza para un sorteo", 600, 600, "redes"],
+    ["14f4fb_0f56db8397644189a35abb40ad6e95d3~mv2.png", "Fit Dance", "Logo", 600, 600, "marca"],
+    ["14f4fb_b9ac02719a9d4dcf9b983d7854480825~mv2.png", "Vape Expo", "Cartel experimental", 600, 388, "redes"],
+    ["yumbo-tuberculosis", "Alcaldía de Yumbo", "Pieza para un conversatorio de salud", 720, 720, "publico"],
+    ["another-reality", "Another Reality VR", "Logo", 720, 720, "marca"],
+    ["14f4fb_573112f6eebb4dcd94964106c2dad6c4~mv2.jpg", "Palacios Agencia Inmobiliaria", "Pieza para redes", 600, 600, "redes"],
+    ["homecare", "Homecare Ebenezer", "Banner web", 720, 274, "web"],
+    ["14f4fb_de704ff4786d48eeb935e56521e84e5e~mv2.jpg", "Licores del Pacífico", "Pieza para Costeñita", 600, 600, "redes"],
+    ["14f4fb_2334789321a94e3f841f99d68b34354f~mv2.jpg", "DM Watches", "Logo", 600, 600, "marca"],
+    ["agua-marina", "Agua Marina Esthetic", "Pieza para redes", 720, 720, "redes"],
+    ["14f4fb_0326db2735634c1d8a74d9e4cab679d7~mv2.jpg", "D'Feria", "Pieza para la Copa América", 600, 600, "redes"],
+    ["14f4fb_6928b4a389ad4e06b71556d73ee75b52~mv2.png", "Ferreger", "Tarjeta de presentación", 600, 358, "marca"],
+    ["virtuosa", "Virtuosa", "Pieza para una capacitación", 720, 720, "redes"],
+    ["14f4fb_e371e9bac35f4718b9ae245e4e4ca89d~mv2.jpg", "Virtuosa", "Pieza para el Día de la Madre", 600, 600, "redes"],
+    ["14f4fb_991f1cc7fb954d2cbd6c67d84df77876~mv2.jpg", "Concepto", "Portada para redes", 600, 228, "web"],
+    ["14f4fb_d7dedbc4a27941739871cf78f7c12c30~mv2.jpg", "Dani Márquez", "Pieza y fotografía", 600, 600, "redes"],
+    ["logo-navideno", "Logo navideño", "Identidad de temporada", 720, 720, "marca"],
+    ["14f4fb_08610dfd5ec541b09d87b555bf75ef54~mv2.jpg", "D'Feria", "Pieza de invitados", 600, 600, "redes"],
+    ["14f4fb_c6dbcab9cdec4535ac88948a95c5dc25~mv2.jpg", "Licores del Pacífico", "Pieza para Corona", 600, 600, "redes"],
+    ["14f4fb_76c37c51b0f74fd580f56a3049ca8cba~mv2.jpg", "Jdmaray Cali SPA", "Pieza para el Día de la Madre", 600, 600, "redes"],
+    ["14f4fb_b17dbff86f9e4fc5b3ad42288b30639d~mv2.jpg", "D'Feria", "Pieza de invitada", 600, 600, "redes"]
   ];
+  const DGROUPS = [["all", "Todo"], ["marca", "Marcas y logos"], ["publico", "Sector público"], ["redes", "Redes y campañas"], ["web", "Web e ilustración"]];
+  /* Galerías de los proyectos */
+  const SETS = {
+    clara: [["img/logros/clara.jpg", "Clara, agente virtual de ESPY"]],
+    espy: [["img/logros/espy.jpg", "Identidad corporativa de ESPY"]]
+  };
   const PHOTOS = [["Food styling",[["14f4fb_43e7da2457144bdb97f9a6ac7f11142f~mv2.jpg",1.501],["14f4fb_a30e8b1221fd4e09ad001b8b2c9f19b4~mv2.jpg",1.501],["14f4fb_b1f7b460c59040178ef0342379f16f26~mv2.png",1.501]]],["Fotografía de producto",[["14f4fb_bde31a4c87be49a1882327dacb0882e0~mv2.jpg",1.501],["14f4fb_09129e6b1cc648ed8f0dd806ea46ac95~mv2.jpg",1.501]]],["Retratos de estudio",[["14f4fb_4f61d7e9e3cd4da6ad6e6f649d2d9d05~mv2_d_4000_4000_s_4_2.jpg",1.0],["14f4fb_6fb679a244ef48de9ea749cbeb6e7824~mv2_d_4000_4000_s_4_2.jpg",1.0],["14f4fb_d66070ef8db64e62a7b7abffa3099d80~mv2_d_4000_5547_s_4_2.jpg",0.72],["14f4fb_5fb74448bec44efebd9d63489a942e4d~mv2.jpg",1.501],["14f4fb_a60c3996c5c443b6be56e08c91807dc9~mv2.png",1.501]]],["Book de modelos",[["14f4fb_963a7a6446284302a798edcf8457cffd~mv2_d_3471_3471_s_4_2.jpg",1.0],["14f4fb_62c1344e52a441daaa100e3400a6cc19~mv2_d_3176_4000_s_4_2.jpg",0.794],["14f4fb_88875e89e124451b8dfd1ec60f0e7e69~mv2_d_5491_3928_s_4_2.jpg",1.399],["14f4fb_3e4d4dde8e184350aa6a5a52141ec414~mv2_d_4000_6000_s_4_2.png",0.666],["14f4fb_28502a138679481f89b571e599cf0fc4~mv2.jpg",1.501]]],["Actriz: Sabrina",[["14f4fb_cfb665c8cecc4a3f915d59ecc7372cdf~mv2.png",1.501],["14f4fb_ccfb094089134b27a65b8008ab140548~mv2.jpg",0.666],["14f4fb_8cd04cc0174b4bc2b5fdd33f7c95bcee~mv2.jpg",1.597],["14f4fb_74ff5ed1e6a641ec8530ebb424a29590~mv2.jpg",0.666],["14f4fb_f2b9a122bb454eb18d439cf4aa55f621~mv2.jpg",0.666]]],["Artista: KAPO",[["14f4fb_b9505e5b99434479a64c516219d4ba31~mv2_d_5357_3912_s_4_2.jpg",1.37],["14f4fb_df15ab106fbb4b519ddcc1f23d435086~mv2_d_4000_4144_s_4_2.jpg",0.965],["14f4fb_c3a9c9a9eeea40e5a1b147b81234a83a~mv2_d_3662_4000_s_4_2.jpg",0.915]]],["Artistas emergentes",[["14f4fb_e82cdeeb1f354ca38150280d46c711ec~mv2_d_6000_4000_s_4_2.jpg",1.501],["14f4fb_ace77dbc01c8427cbdda217f9ab1fe14~mv2_d_6000_4000_s_4_2.jpg",1.501],["14f4fb_6a425cecae704f25aca53f67560a9169~mv2_d_6000_4000_s_4_2.jpg",1.501]]],["Experimental",[["14f4fb_3c6ea1e81a93400bb35024d9af900c58~mv2.jpg",1.501],["14f4fb_c7c328c79ef0435592619f0cc7ccbe8d~mv2_d_6000_4000_s_4_2.jpg",1.501],["14f4fb_545f729dd5a845bcbdd114895dd988a4~mv2_d_6000_4000_s_4_2.jpg",1.501],["14f4fb_6663382b6a134ee6ae6cf16348bf9375~mv2_d_6000_4000_s_4_2.jpg",1.501],["14f4fb_5f6933f6ec6348999c18eb538412b6b8~mv2.jpg",1.501]]],["Naturaleza",[["14f4fb_f2a7ed1846ad41fa86dce3758b73a792~mv2.jpg",1.501],["14f4fb_5a786c1258bf4c26a079ad85b25813af~mv2.jpg",1.501],["14f4fb_c50af1954a4340858f6b59d67f59b974~mv2.png",1.501],["14f4fb_fc5461752fc54ada9334b00b39dc4282~mv2.jpg",1.0],["14f4fb_6ed08e70b70a40ca8ed663a1067d5485~mv2_d_6000_4000_s_4_2.jpg",1.501]]]];
   const TRACKS = [
     ["Alone", "Acústico y soul cinematográfico", "14f4fb_cec3885e857446d5bb03641eed32c0d8.mp3"],
@@ -49,6 +89,9 @@
   const WIX = "https://static.wixstatic.com/media/";
   const wix = (id, w, h, mode = "fill") => `${WIX}${id}/v1/${mode}/w_${w},h_${h},al_c,q_80/${id.replace(/~.*$/, "")}.jpg`;
   const yt = (id, n = "mqdefault") => `https://i.ytimg.com/vi/${id}/${n}.jpg`;
+  const isWix = (s) => s.startsWith("14f4fb_");
+  const dThumb = (d) => (isWix(d[0]) ? `${WIX}${d[0]}/v1/fit/w_720,h_720,q_82/${d[0]}` : `img/diseno/${d[0]}-sm.jpg`);
+  const dFull = (d) => (isWix(d[0]) ? `${WIX}${d[0]}/v1/fit/w_1600,h_1600,q_85/${d[0]}` : `img/diseno/${d[0]}.jpg`);
   const YTO = "https://www.youtube-nocookie.com";
 
   /* Un solo audio o video con sonido a la vez */
@@ -65,7 +108,7 @@
     const T = (src, ar, vid) => ({ src, ar, vid });
     const LOG = ["clara", "espy", "unichef", "suave"].map((n) => T(`img/logros/${n}.jpg`, 16 / 9));
     const VID = VIDEOS.map(([id]) => T(yt(id), 16 / 9, id));
-    const DES = DESIGN.map(([s, , , w, h]) => T(`img/diseno/${s}-sm.jpg`, w / h));
+    const DES = DESIGN.slice(0, 14).map((d) => T(dThumb(d), d[3] / d[4]));
     const PH = PHOTOS.map(([, a]) => T(wix(a[0][0], 360, 450), 4 / 5));
     const PH2 = PHOTOS.filter(([, a]) => a.length > 1).map(([, a]) => T(wix(a[1][0], 480, 320), 3 / 2));
     const ROWS = [[LOG[0], VID[1], LOG[1], VID[2], LOG[2], VID[0], LOG[3], VID[3]], DES, PH, [VID[4], PH2[0], VID[5], PH2[1], VID[6], PH2[2], VID[7], PH2[3], PH2[4]].filter(Boolean)];
@@ -188,7 +231,7 @@
     pause() {
       if (!this.want && !this.f) return;
       this.want = false; clearTimeout(this.tm); this.box.classList.remove("live");
-      if (this.f) { this.cmd("pauseVideo"); clearTimeout(this.kill); this.kill = setTimeout(() => this.destroy(), 40000); }
+      if (this.f) { this.cmd("pauseVideo"); clearTimeout(this.kill); this.kill = setTimeout(() => this.destroy(), small() ? 12000 : 30000); }
     }
     destroy() { if (this.want || !this.f) return; ytMap.delete(this.wid); clearInterval(this.li); this.f.remove(); this.f = null; }
   }
@@ -212,14 +255,26 @@
     const wall = $("#tvwall");
     if (!wall) return;
     const GLOW = ["#FF3EA5", "#22D3EE", "#FFE45E", "#7C5CFF", "#FF7A45", "#38F28A", "#4D7CFF", "#FF4D6D"];
-    VIDEOS.forEach(([id, title, tag, start], i) => {
-      const tv = document.createElement("div");
-      tv.className = "tv" + (i === 0 ? " big" : "");
-      tv.style.setProperty("--glow", GLOW[i % GLOW.length]);
-      tv.innerHTML = `<div class="tv-screen prev" data-preview="${id}" data-start="${start}"><img class="poster" src="${yt(id, i === 0 ? "maxresdefault" : "mqdefault")}" alt="" decoding="async" fetchpriority="low"${i ? ` data-flip="${id}"` : ""}><button class="hit" type="button" data-yt="${id}" aria-label="Ver ${esc(title)} con sonido">${PLAY}</button><span class="tv-label"><b>${esc(title)}</b><small>${esc(tag)}</small></span></div>`;
-      const po = $(".poster", tv);
-      po.addEventListener("error", () => { if (!/hqdefault/.test(po.src)) po.src = yt(id, "hqdefault"); });
-      wall.append(tv);
+    let n = 0;
+    CHANNELS.forEach(([key, name]) => {
+      const list = VIDEOS.filter((v) => v[4] === key);
+      if (!list.length) return;
+      const ch = document.createElement("section");
+      ch.className = "ch";
+      ch.setAttribute("aria-label", name);
+      ch.innerHTML = `<h3 class="ch-name"><span>${esc(name)}</span><small>${list.length} ${list.length === 1 ? "video" : "videos"}</small></h3><div class="ch-track"></div>`;
+      const track = $(".ch-track", ch);
+      list.forEach(([id, title, tag, start]) => {
+        const i = n++;
+        const tv = document.createElement("div");
+        tv.className = "tv" + (i === 0 ? " big" : "");
+        tv.style.setProperty("--glow", GLOW[i % GLOW.length]);
+        tv.innerHTML = `<div class="tv-screen prev" data-preview="${id}" data-start="${start}"><img class="poster" src="${yt(id, i === 0 ? "maxresdefault" : "mqdefault")}" alt="" decoding="async" loading="${i < 6 ? "eager" : "lazy"}" fetchpriority="low"${i && i < 10 ? ` data-flip="${id}"` : ""}><button class="hit" type="button" data-yt="${id}" aria-label="Ver ${esc(title)} con sonido">${PLAY}</button></div><span class="tv-label"><b>${esc(title)}</b><small>${esc(tag)}</small></span>`;
+        const po = $(".poster", tv);
+        po.addEventListener("error", () => { if (!/hqdefault/.test(po.src)) po.src = yt(id, "hqdefault"); });
+        track.append(tv);
+      });
+      wall.append(ch);
     });
     const cta = document.createElement("a");
     cta.className = "tv cta"; cta.href = "https://www.youtube.com/@javegapro"; cta.target = "_blank"; cta.rel = "noopener noreferrer";
@@ -340,15 +395,46 @@
     if (st) { st.classList.add("flashing"); setTimeout(() => st.classList.remove("flashing"), 260); }
   };
 
+  /* Videos cortos en bucle (sin sonido): solo corren cuando están a la vista */
+  safe(() => {
+    const vids = $$("video[data-loop]");
+    if (!vids.length || reduce || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver((es) => es.forEach((en) => {
+      const v = en.target;
+      if (en.isIntersecting) { v.muted = true; if (v.preload === "none") v.preload = "auto"; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+      else v.pause();
+    }), { threshold: 0.25 });
+    vids.forEach((v) => { v.muted = true; io.observe(v); });
+  });
+
   /* Diseño gráfico */
   safe(() => {
-    const grid = $("#design-grid");
+    const grid = $("#design-grid"), fl = $("#design-filters");
     if (!grid) return;
-    DESIGN.forEach(([s, client, kind, w, h], i) => {
+    if (fl) {
+      DGROUPS.forEach(([val, label]) => {
+        const n = val === "all" ? DESIGN.length : DESIGN.filter((d) => d[5] === val).length;
+        const b = document.createElement("button");
+        b.type = "button"; b.dataset.dfilter = val; b.setAttribute("aria-pressed", String(val === "all"));
+        b.innerHTML = `${esc(label)} <small>${n}</small>`;
+        fl.append(b);
+      });
+      fl.addEventListener("click", (e) => {
+        const b = e.target.closest("button[data-dfilter]");
+        if (!b) return;
+        $$("button", fl).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        const val = b.dataset.dfilter, shown = [];
+        $$(".post", grid).forEach((p) => { const on = val === "all" || p.dataset.g === val; p.hidden = !on; if (on) shown.push(p); });
+        if (motion) gsap.fromTo(shown, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.025, ease: "power3.out", clearProps: "opacity,transform" });
+        if (hasGSAP) ScrollTrigger.refresh();
+      });
+    }
+    DESIGN.forEach((d, i) => {
+      const [, client, kind, w, h, g] = d;
       const b = document.createElement("button");
-      b.type = "button"; b.className = "post"; b.dataset.design = i;
+      b.type = "button"; b.className = "post"; b.dataset.design = i; b.dataset.g = g;
       const im = new Image(w, h);
-      im.alt = `${kind}: ${client}`; im.loading = "lazy"; im.decoding = "async"; im.src = `img/diseno/${s}-sm.jpg`;
+      im.alt = `${kind}: ${client}`; im.loading = "lazy"; im.decoding = "async"; im.src = dThumb(d);
       const cap = document.createElement("span");
       cap.className = "post-cap";
       cap.innerHTML = `<b>${esc(client)}</b><span>${esc(kind)}</span>`;
@@ -404,7 +490,12 @@
     if (b.dataset.ch) return window.__chCinema && window.__chCinema(+b.dataset.ch);
     if (b.dataset.yt) { e.preventDefault(); return window.__openCinema && window.__openCinema(b.dataset.yt); }
     if (b.dataset.img) return openViewer([{ src: b.dataset.img, cap: b.dataset.cap || "" }], 0);
-    if (b.dataset.design) return openViewer(DESIGN.map(([s, c, k]) => ({ src: `img/diseno/${s}.jpg`, thumb: `img/diseno/${s}-sm.jpg`, cap: `${c}: ${k.toLowerCase()}` })), +b.dataset.design);
+    if (b.dataset.design) {
+      const vis = DESIGN.map((d, k) => [d, k]).filter(([, k]) => { const p = $(`.post[data-design="${k}"]`); return !p || !p.hidden; });
+      const at = Math.max(0, vis.findIndex(([, k]) => k === +b.dataset.design));
+      return openViewer(vis.map(([d]) => ({ src: dFull(d), thumb: dThumb(d), cap: `${d[1]}: ${lc1(d[2])}` })), at);
+    }
+    if (b.dataset.set && SETS[b.dataset.set]) return openViewer(SETS[b.dataset.set].map(([src, cap]) => ({ src, thumb: src.replace(/(img\/diseno\/[\w-]+)\.jpg$/, "$1-sm.jpg"), cap })), +b.dataset.i || 0);
     if (b.dataset.photo) {
       const p = SHOTS[+b.dataset.photo];
       flash();
@@ -657,94 +748,87 @@
     document.addEventListener("visibilitychange", () => { if (document.hidden && !audio.paused) audio.pause(); });
 
     const ctx = canvas.getContext("2d");
-    const COLORS = ["#FF3E9A", "#22D3EE", "#FFE45E", "#8B5CF6", "#38F28A", "#FF7A45"];
-    let W = 0, H = 0, run = false, last = 0, B = 0, M = 0, HI = 0, bAvg = 0, lastBeat = 0, pulse = 0, hue = 310, px = 0.5, py = 0.45, tx = 0.5, ty = 0.45;
-    const parts = [];
+    /* Listones de luz con la paleta de la web: menta, cian y blanco */
+    const CYAN = "34,211,238", MINT = "125,211,200", PAPER = "244,246,250";
+    const RIB = [MINT, CYAN, PAPER, CYAN, MINT];
+    const BANDS = [[1, 4], [4, 12], [12, 40], [40, 120], [120, 360]];
+    const E = [0, 0, 0, 0, 0];
+    let W = 0, H = 0, run = false, last = 0, bAvg = 0, lastBeat = 0, pulse = 0, hx = -1, pk = 0, pkx = 0.5;
+    const rings = [];
     const t0 = performance.now();
-    const size = () => { const r = canvas.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; canvas.width = Math.round(W * d); canvas.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0); };
+    const size = () => { const r = canvas.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; canvas.width = Math.round(W * d); canvas.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0); ctx.fillStyle = "#081628"; ctx.fillRect(0, 0, W, H); };
     size();
     addEventListener("resize", debounce(size, 150));
-    const burst = (x, y, n) => { for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, s = 60 + Math.random() * 280; parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, size: 3 + Math.random() * 8, k: i % 4, c: COLORS[i % COLORS.length], r: Math.random() * 6 }); } if (parts.length > 260) parts.splice(0, parts.length - 260); };
-    const shape = (k, s, stroke) => {
-      ctx.beginPath();
-      if (k === 0) { ctx.moveTo(0, -s); ctx.lineTo(s * 0.87, s * 0.5); ctx.lineTo(-s * 0.87, s * 0.5); ctx.closePath(); ctx.fill(); }
-      else if (k === 1) ctx.fillRect(-s / 2, -s / 2, s, s);
-      else if (k === 2) { ctx.arc(0, 0, s / 2, 0, Math.PI * 2); ctx.fill(); }
-      else { ctx.arc(0, 0, s / 2, 0, Math.PI * 2); if (stroke) ctx.stroke(); else ctx.fill(); }
-    };
     const avg = (a, b) => { let s = 0; for (let i = a; i < b; i++) s += freq[i]; return s / ((b - a) * 255); };
-    canvas.addEventListener("pointermove", (e) => { const r = canvas.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width; ty = (e.clientY - r.top) / r.height; });
-    canvas.addEventListener("pointerleave", () => { tx = 0.5; ty = 0.45; });
-    canvas.addEventListener("pointerdown", (e) => { const r = canvas.getBoundingClientRect(); burst(e.clientX - r.left, e.clientY - r.top, 22); pulse = 1; if (audio.paused) play(); });
+    canvas.addEventListener("pointermove", (e) => { if (e.pointerType !== "mouse") return; const r = canvas.getBoundingClientRect(); hx = (e.clientX - r.left) / r.width; });
+    canvas.addEventListener("pointerleave", () => { hx = -1; });
+    canvas.addEventListener("click", (e) => {
+      const r = canvas.getBoundingClientRect();
+      pkx = (e.clientX - r.left) / r.width; pk = 1;
+      rings.push({ x: e.clientX - r.left, y: e.clientY - r.top, r: 6, a: 0.7 });
+      if (audio.paused) play();
+    });
     const draw = (now) => {
       const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
       const t = (now - t0) / 1000;
       const live = an && freq && !audio.paused;
-      let bass, mid, high;
-      if (live) { an.getByteFrequencyData(freq); bass = avg(1, 10); mid = avg(10, 80); high = avg(80, 360); }
-      else { bass = 0.2 + 0.08 * Math.sin(t * 1.6); mid = 0.15 + 0.05 * Math.sin(t * 1.1 + 1); high = 0.08 + 0.04 * Math.sin(t * 2.3 + 2); }
-      B += (bass - B) * 0.35; M += (mid - M) * 0.25; HI += (high - HI) * 0.25;
+      if (live) an.getByteFrequencyData(freq);
+      for (let i = 0; i < 5; i++) {
+        const v = live ? avg(BANDS[i][0], BANDS[i][1]) : 0.1 + 0.05 * Math.sin(t * (0.6 + i * 0.21) + i * 1.3);
+        E[i] += (v - E[i]) * (live ? 0.32 : 0.06);
+      }
+      const bass = (E[0] + E[1]) / 2;
       bAvg += (bass - bAvg) * 0.04;
-      px += (tx - px) * 0.06; py += (ty - py) * 0.06;
-      const cx = W * (0.5 + (px - 0.5) * 0.2), cy = H * (0.42 + (py - 0.45) * 0.2);
-      if (live && bass > bAvg * 1.25 && bass > 0.3 && now - lastBeat > 220) { lastBeat = now; pulse = 1; burst(cx, cy, 8 + Math.round(B * 16)); }
-      pulse *= 0.9;
-      hue = (hue + dt * (10 + HI * 120)) % 360;
-      const R = Math.min(W, H) * 0.18;
+      const cx = W / 2, cy = H * 0.42, R = Math.min(W, H) * 0.15;
+      if (live && bass > bAvg * 1.22 && bass > 0.28 && now - lastBeat > 280) { lastBeat = now; pulse = 1; rings.push({ x: cx, y: cy, r: R * 0.6, a: 0.5 }); }
+      pulse *= 0.9; pk *= 0.93;
       ctx.globalCompositeOperation = "source-over";
-      ctx.fillStyle = "rgba(10,4,22,.24)";
+      ctx.fillStyle = "rgba(8,22,40,.32)";
       ctx.fillRect(0, 0, W, H);
+      /* Halo y núcleo: laten con los bajos */
+      const gr = R * (1.3 + bass * 1.1 + pulse * 0.3);
+      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, gr);
+      g.addColorStop(0, `rgba(${MINT},${(0.32 + bass * 0.4).toFixed(3)})`); g.addColorStop(0.5, `rgba(${CYAN},${(0.1 + bass * 0.16).toFixed(3)})`); g.addColorStop(1, `rgba(${CYAN},0)`);
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, gr, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = `rgba(${MINT},.96)`;
+      ctx.beginPath(); ctx.arc(cx, cy, R * (0.3 + bass * 0.32 + pulse * 0.1), 0, Math.PI * 2); ctx.fill();
+      /* Dial de frecuencias: medios y altos */
       ctx.globalCompositeOperation = "lighter";
-      const N = 96, ring = R * (1.45 + B * 0.3 + pulse * 0.08);
-      ctx.lineWidth = Math.max(2, R * 0.03);
+      ctx.lineCap = "round";
+      const N = 120, ring = R * (1.05 + bass * 0.28);
+      ctx.lineWidth = Math.max(1.5, R * 0.02);
       for (let i = 0; i < N; i++) {
-        const a = (i / N) * Math.PI * 2 + t * 0.12;
-        const v = live ? freq[Math.floor(2 + Math.pow(i / N, 1.7) * 330)] / 255 : 0.18 + 0.14 * Math.sin(t * 2 + i * 0.45);
-        const ln = 4 + v * v * R * 1.25;
-        ctx.strokeStyle = `hsla(${(hue + i * 2.4) % 360},95%,62%,${(0.3 + v * 0.65).toFixed(2)})`;
+        const a = (i / N) * Math.PI * 2 - Math.PI / 2;
+        const v = live ? freq[2 + Math.floor(Math.pow(i / N, 1.6) * 300)] / 255 : 0.08 + 0.06 * Math.sin(t * 1.3 + i * 0.35);
+        const ln = 3 + v * v * R * 1.1;
+        ctx.strokeStyle = `rgba(${i % 3 ? CYAN : PAPER},${(0.2 + v * 0.75).toFixed(3)})`;
         ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * ring, cy + Math.sin(a) * ring); ctx.lineTo(cx + Math.cos(a) * (ring + ln), cy + Math.sin(a) * (ring + ln)); ctx.stroke();
       }
-      for (let i = 0; i < 14; i++) {
-        const band = i % 3 === 0 ? B : i % 3 === 1 ? M : HI;
-        if (band < 0.1) continue;
-        const orbit = R * (2.15 + (i % 4) * 0.26 + band * 0.55), dir = i % 2 ? 1 : -1;
-        const a = t * (0.22 + (i % 5) * 0.06) * dir + (i / 14) * Math.PI * 2;
-        const s = 5 + band * R * 0.34;
-        ctx.save();
-        ctx.translate(cx + Math.cos(a) * orbit, cy + Math.sin(a) * orbit * 0.8);
-        ctx.rotate(t * (0.8 + band * 3) * dir);
-        ctx.globalAlpha = Math.min(1, band * 1.7);
-        ctx.fillStyle = COLORS[i % COLORS.length]; ctx.strokeStyle = COLORS[(i + 2) % COLORS.length]; ctx.lineWidth = 2.5;
-        shape(i % 4, s, true);
-        ctx.restore();
+      /* Cinco listones, uno por banda: del sub-bajo a los agudos */
+      for (let i = 0; i < 5; i++) {
+        const e = E[i], off = (i - 2) * H * 0.07, amp = H * (0.015 + e * 0.17), fr = 0.0045 + i * 0.002, sp = 0.5 + i * 0.4;
+        ctx.beginPath();
+        for (let x = -8; x <= W + 8; x += 6) {
+          const u = Math.min(1, Math.max(0, x / W)), env = Math.sin(Math.PI * u);
+          let y = cy + off + env * amp * (Math.sin(x * fr + t * sp + i) + 0.45 * Math.sin(x * fr * 2.4 - t * sp * 1.4 + i * 2));
+          if (pk > 0.02) y += Math.exp(-((u - pkx) ** 2) / 0.008) * H * 0.1 * pk * Math.sin(t * 20 + i * 0.8);
+          if (hx >= 0) y += Math.exp(-((u - hx) ** 2) / 0.012) * H * 0.04 * Math.sin(t * 5 + i * 1.6);
+          if (x === -8) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = `rgba(${RIB[i]},${(0.07 + e * 0.14).toFixed(3)})`; ctx.lineWidth = 10 + e * 30; ctx.stroke();
+        ctx.strokeStyle = `rgba(${RIB[i]},${(0.5 + e * 0.5).toFixed(3)})`; ctx.lineWidth = 1.6 + e * 6.5; ctx.stroke();
       }
-      ctx.globalAlpha = 1;
-      const P = 72, pts = [];
-      for (let i = 0; i < P; i++) {
-        const a = (i / P) * Math.PI * 2;
-        const r = R * (0.84 + B * 0.6 + pulse * 0.14) + Math.sin(a * 3 + t * 1.3) * R * (0.05 + M * 0.24) + Math.sin(a * 5 - t * 1.7) * R * (0.03 + HI * 0.26) + Math.sin(a * 9 + t * 3.1) * R * HI * 0.12;
-        pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+      /* Ondas: golpes de bajo y toques */
+      ctx.lineWidth = 2;
+      for (let k = rings.length - 1; k >= 0; k--) {
+        const q = rings[k];
+        q.r += dt * R * 3; q.a -= dt * 0.8;
+        if (q.a <= 0) { rings.splice(k, 1); continue; }
+        ctx.strokeStyle = `rgba(${CYAN},${q.a.toFixed(3)})`;
+        ctx.beginPath(); ctx.arc(q.x, q.y, q.r, 0, Math.PI * 2); ctx.stroke();
       }
+      if (rings.length > 12) rings.splice(0, rings.length - 12);
       ctx.globalCompositeOperation = "source-over";
-      const g = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.4, R * 0.1, cx, cy, R * 1.7);
-      g.addColorStop(0, `hsla(${hue},100%,72%,.96)`); g.addColorStop(0.5, `hsla(${(hue + 60) % 360},95%,56%,.88)`); g.addColorStop(1, `hsla(${(hue + 150) % 360},90%,45%,.62)`);
-      ctx.fillStyle = g;
-      if (!small()) { ctx.shadowColor = `hsla(${hue},100%,60%,.8)`; ctx.shadowBlur = 26 + B * 40; }
-      ctx.beginPath();
-      for (let i = 0; i <= P; i++) { const p0 = pts[i % P], p1 = pts[(i + 1) % P], mx = (p0[0] + p1[0]) / 2, my = (p0[1] + p1[1]) / 2; if (i === 0) ctx.moveTo(mx, my); else ctx.quadraticCurveTo(p0[0], p0[1], mx, my); }
-      ctx.closePath(); ctx.fill(); ctx.shadowBlur = 0;
-      ctx.fillStyle = "rgba(255,255,255,.22)";
-      ctx.beginPath(); ctx.ellipse(cx - R * 0.3, cy - R * 0.34, R * 0.24, R * 0.12, -0.5, 0, Math.PI * 2); ctx.fill();
-      ctx.globalCompositeOperation = "lighter";
-      for (let i = parts.length - 1; i >= 0; i--) {
-        const p = parts[i];
-        p.life -= dt * 1.05;
-        if (p.life <= 0) { parts.splice(i, 1); continue; }
-        p.vx *= 0.97; p.vy *= 0.97; p.x += p.vx * dt; p.y += p.vy * dt; p.r += dt * 4;
-        ctx.globalAlpha = p.life; ctx.fillStyle = p.c; ctx.strokeStyle = p.c; ctx.lineWidth = 2;
-        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); shape(p.k, p.size * (1.4 - p.life * 0.4), true); ctx.restore();
-      }
-      ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
     };
     const loop = (now) => { if (!run) { last = 0; return; } requestAnimationFrame(loop); draw(now); };
     new IntersectionObserver(([en]) => {
@@ -755,40 +839,36 @@
     }, { threshold: 0 }).observe($("#sonido"));
   });
 
-  /* Partículas al hacer clic */
+  /* Onda al tocar un botón o enlace: solo en clics reales, nunca al desplazarse */
   safe(() => {
     if (reduce) return;
     const c = $(".fx"), x = c.getContext("2d");
-    let ps = [], run = false, last = 0;
+    let rs = [], run = false, last = 0;
     const size = () => { const d = Math.min(2, devicePixelRatio || 1); c.width = Math.round(innerWidth * d); c.height = Math.round(innerHeight * d); x.setTransform(d, 0, 0, d, 0, 0); };
     size();
     addEventListener("resize", debounce(size, 150));
     const loop = (now) => {
       const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
       x.clearRect(0, 0, innerWidth, innerHeight);
-      ps = ps.filter((p) => (p.life -= dt * 1.6) > 0);
-      ps.forEach((p) => {
-        p.vy += 560 * dt; p.vx *= 0.985; p.x += p.vx * dt; p.y += p.vy * dt; p.r += dt * 8;
-        x.globalAlpha = Math.min(1, p.life * 1.4); x.fillStyle = p.c; x.strokeStyle = p.c; x.lineWidth = 2;
-        x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.beginPath();
-        if (p.k === 0) { x.moveTo(0, -p.s); x.lineTo(p.s * 0.87, p.s * 0.5); x.lineTo(-p.s * 0.87, p.s * 0.5); x.closePath(); x.fill(); }
-        else if (p.k === 1) x.fillRect(-p.s / 2, -p.s / 2, p.s, p.s);
-        else if (p.k === 2) { x.arc(0, 0, p.s / 2, 0, 7); x.fill(); }
-        else { x.arc(0, 0, p.s / 2 + 1, 0, 7); x.stroke(); }
-        x.restore();
+      rs = rs.filter((r) => (r.a -= dt * 2.2) > 0);
+      rs.forEach((r) => {
+        r.r += dt * 210;
+        x.strokeStyle = r.c; x.lineWidth = 2;
+        x.globalAlpha = r.a; x.beginPath(); x.arc(r.x, r.y, r.r, 0, 7); x.stroke();
+        x.globalAlpha = r.a * 0.5; x.beginPath(); x.arc(r.x, r.y, r.r * 0.55, 0, 7); x.stroke();
       });
       x.globalAlpha = 1;
-      if (ps.length) requestAnimationFrame(loop); else { run = false; last = 0; x.clearRect(0, 0, innerWidth, innerHeight); }
+      if (rs.length) requestAnimationFrame(loop); else { run = false; last = 0; x.clearRect(0, 0, innerWidth, innerHeight); }
     };
-    document.addEventListener("pointerdown", (e) => {
-      if (e.button > 0) return;
-      const t = e.target.closest("a, button, .trk, input[type=range]");
-      if (!t || t.closest(".band")) return;
-      const acc = getComputedStyle(document.documentElement).getPropertyValue("--acc").trim() || "#7DD3C8";
-      const cols = [acc, "#FF3EA5", "#22D3EE", "#FFE45E", "#7C5CFF", "#38F28A"];
-      for (let i = 0; i < 14; i++) { const a = Math.random() * Math.PI * 2, s = 140 + Math.random() * 300; ps.push({ x: e.clientX, y: e.clientY, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 80, life: 1, k: i % 4, s: 4 + Math.random() * 6, r: Math.random() * 6, c: cols[i % cols.length] }); }
+    document.addEventListener("click", (e) => {
+      if (!e.isTrusted || e.detail === 0) return;
+      const t = e.target.closest("a, button");
+      if (!t || t.closest(".band, .viz")) return;
+      const acc = getComputedStyle(t).getPropertyValue("--acc").trim() || "#7DD3C8";
+      rs.push({ x: e.clientX, y: e.clientY, r: 6, a: 0.85, c: acc });
+      if (rs.length > 6) rs.shift();
       if (!run) { run = true; requestAnimationFrame(loop); }
-    }, { passive: true });
+    });
   });
 
   /* Botones magnéticos */
@@ -860,10 +940,11 @@
       trigger: "#tvwall", start: "top 78%", once: true,
       onEnter: () => powerOn(), onEnterBack: () => powerOn()
     });
-    gsap.fromTo("#tvwall", { rotateX: 16, y: 60, transformPerspective: 1600 }, { rotateX: 0, y: 0, ease: "none", clearProps: "transform", scrollTrigger: { trigger: "#video", start: "top bottom", end: "top 15%", scrub: true } });
+    if (!small()) gsap.fromTo("#tvwall", { rotateX: 16, y: 60, transformPerspective: 1600 }, { rotateX: 0, y: 0, ease: "none", clearProps: "transform", scrollTrigger: { trigger: "#video", start: "top bottom", end: "top 15%", scrub: true } });
+    gsap.from(".pj-th", { y: 18, opacity: 0, duration: 0.6, stagger: 0.04, ease: "power3.out", clearProps: "transform,opacity", scrollTrigger: { trigger: ".proj", start: "top 75%" } });
 
     ScrollTrigger.batch(".post", { start: "top 92%", once: true, onEnter: (b) => gsap.from(b, { y: 60, opacity: 0, scale: 0.94, duration: 0.8, stagger: 0.08, ease: "power3.out", clearProps: "transform,opacity" }) });
-    gsap.from(".filters button", { y: 14, opacity: 0, duration: 0.5, stagger: 0.03, ease: "power3.out", clearProps: "transform,opacity", scrollTrigger: { trigger: ".filters", start: "top 92%" } });
+    $$(".filters").forEach((f) => gsap.from($$("button", f), { y: 14, opacity: 0, duration: 0.5, stagger: 0.03, ease: "power3.out", clearProps: "transform,opacity", scrollTrigger: { trigger: f, start: "top 92%" } }));
     gsap.from(".viz", { scale: 0.92, opacity: 0, duration: 1, ease: "expo.out", clearProps: "transform,opacity", scrollTrigger: { trigger: ".sound-grid", start: "top 82%" } });
     gsap.from(".tracklist li", { x: 40, opacity: 0, duration: 0.6, stagger: 0.07, ease: "power3.out", clearProps: "transform,opacity", scrollTrigger: { trigger: ".tracklist", start: "top 88%" } });
     gsap.from(".cvcard", { y: 40, opacity: 0, duration: 0.7, stagger: 0.07, ease: "power3.out", clearProps: "transform,opacity", scrollTrigger: { trigger: ".cvs", start: "top 88%" } });

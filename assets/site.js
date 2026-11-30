@@ -41,19 +41,27 @@
   const CHANNELS = [["cine", "Reel y cine"], ["marca", "Marca e IA"], ["inst", "En vivo para ESPY"], ["musica", "Música"], ["prog", "Programas"], ["form", "Talleres y clases"]];
   /* Diseño: [archivo, cliente, pieza, ancho, alto, grupo]. Si el archivo empieza por 14f4fb_, viene de la web anterior en Wix. */
   const DESIGN = [
+    ["espy-20-anos", "ESPY S.A. E.S.P.", "Logo de los 20 años", 720, 340, "marca"],
+    ["espy-chatea-clara", "ESPY y Clara", "Pieza para chatear con Clara", 720, 405, "publico"],
+    ["yumbo-corazon", "Salud pública, Yumbo", "Día Internacional del Corazón", 720, 900, "publico"],
+    ["automatas-perfil", "Autómatas", "Imagen de perfil para redes", 720, 720, "marca"],
     ["14f4fb_e4980bcfeac243b18264cd2ef19cd112~mv2.jpg", "La Ruta del Sabor", "Logo", 600, 600, "marca"],
+    ["yumbo-naranja", "Salud pública, Yumbo", "Campaña contra la violencia hacia la mujer", 720, 900, "publico"],
     ["14f4fb_a7e1f5cb45b548fbb4e93a9a44d5b7cd~mv2.jpg", "Licores del Pacífico", "Promoción de Redds", 600, 600, "redes"],
     ["cali-encuentro", "Alcaldía de Cali", "Invitación a un encuentro cultural", 720, 720, "publico"],
     ["jdmaray", "Jdmaray Cali SPA", "Banner web", 720, 274, "web"],
+    ["espy-20-anos-v", "ESPY S.A. E.S.P.", "Logo vertical de los 20 años", 720, 979, "marca"],
     ["14f4fb_26e9c6b77d6843feba0ee535ffa4c435~mv2.jpg", "D'Feria", "Pieza para redes", 600, 600, "redes"],
     ["koala", "Koala con gafas y pipa", "Ilustración vectorial", 720, 720, "web"],
     ["sulmajafra", "Sulmajafra", "Logo", 720, 720, "marca"],
+    ["yumbo-lactancia", "Salud pública, Yumbo", "Semana de la lactancia materna", 720, 720, "publico"],
     ["14f4fb_ae9355143c0343b8a128e153b8f81e50~mv2.png", "Todorganic", "Pieza para un sorteo", 600, 600, "redes"],
     ["14f4fb_0f56db8397644189a35abb40ad6e95d3~mv2.png", "Fit Dance", "Logo", 600, 600, "marca"],
     ["14f4fb_b9ac02719a9d4dcf9b983d7854480825~mv2.png", "Vape Expo", "Cartel experimental", 600, 388, "redes"],
     ["yumbo-tuberculosis", "Alcaldía de Yumbo", "Pieza para un conversatorio de salud", 720, 720, "publico"],
     ["another-reality", "Another Reality VR", "Logo", 720, 720, "marca"],
     ["14f4fb_573112f6eebb4dcd94964106c2dad6c4~mv2.jpg", "Palacios Agencia Inmobiliaria", "Pieza para redes", 600, 600, "redes"],
+    ["yumbo-caravana", "Salud pública, Yumbo", "Caravana por la protección animal", 720, 900, "publico"],
     ["homecare", "Homecare Ebenezer", "Banner web", 720, 274, "web"],
     ["14f4fb_de704ff4786d48eeb935e56521e84e5e~mv2.jpg", "Licores del Pacífico", "Pieza para Costeñita", 600, 600, "redes"],
     ["14f4fb_2334789321a94e3f841f99d68b34354f~mv2.jpg", "DM Watches", "Logo", 600, 600, "marca"],
@@ -73,8 +81,9 @@
   const DGROUPS = [["all", "Todo"], ["marca", "Marcas y logos"], ["publico", "Sector público"], ["redes", "Redes y campañas"], ["web", "Web e ilustración"]];
   /* Galerías de los proyectos */
   const SETS = {
-    clara: [["img/logros/clara.jpg", "Clara, agente virtual de ESPY"]],
-    espy: [["img/logros/espy.jpg", "Identidad corporativa de ESPY"]]
+    clara: [["img/diseno/espy-chatea-clara.jpg", "ESPY: pieza para chatear con Clara"], ["img/logros/clara.jpg", "Clara, agente virtual de ESPY"], ["img/automatas-perfil.jpg", "Autómatas: imagen de perfil"]],
+    espy: [["img/logros/espy.jpg", "Identidad corporativa de ESPY"], ["img/diseno/espy-20-anos.jpg", "ESPY: logo de los 20 años"], ["img/diseno/espy-20-anos-v.jpg", "ESPY: logo vertical de los 20 años"], ["img/diseno/espy-chatea-clara.jpg", "ESPY: pieza para chatear con Clara"]],
+    salud: ["yumbo-corazon", "yumbo-naranja", "yumbo-caravana", "yumbo-lactancia", "yumbo-tuberculosis"].map((s) => { const d = DESIGN.find((x) => x[0] === s); return [`img/diseno/${s}.jpg`, `${d[1]}: ${lc1(d[2])}`]; })
   };
   const PHOTOS = [["Food styling",[["14f4fb_43e7da2457144bdb97f9a6ac7f11142f~mv2.jpg",1.501],["14f4fb_a30e8b1221fd4e09ad001b8b2c9f19b4~mv2.jpg",1.501],["14f4fb_b1f7b460c59040178ef0342379f16f26~mv2.png",1.501]]],["Fotografía de producto",[["14f4fb_bde31a4c87be49a1882327dacb0882e0~mv2.jpg",1.501],["14f4fb_09129e6b1cc648ed8f0dd806ea46ac95~mv2.jpg",1.501]]],["Retratos de estudio",[["14f4fb_4f61d7e9e3cd4da6ad6e6f649d2d9d05~mv2_d_4000_4000_s_4_2.jpg",1.0],["14f4fb_6fb679a244ef48de9ea749cbeb6e7824~mv2_d_4000_4000_s_4_2.jpg",1.0],["14f4fb_d66070ef8db64e62a7b7abffa3099d80~mv2_d_4000_5547_s_4_2.jpg",0.72],["14f4fb_5fb74448bec44efebd9d63489a942e4d~mv2.jpg",1.501],["14f4fb_a60c3996c5c443b6be56e08c91807dc9~mv2.png",1.501]]],["Book de modelos",[["14f4fb_963a7a6446284302a798edcf8457cffd~mv2_d_3471_3471_s_4_2.jpg",1.0],["14f4fb_62c1344e52a441daaa100e3400a6cc19~mv2_d_3176_4000_s_4_2.jpg",0.794],["14f4fb_88875e89e124451b8dfd1ec60f0e7e69~mv2_d_5491_3928_s_4_2.jpg",1.399],["14f4fb_3e4d4dde8e184350aa6a5a52141ec414~mv2_d_4000_6000_s_4_2.png",0.666],["14f4fb_28502a138679481f89b571e599cf0fc4~mv2.jpg",1.501]]],["Actriz: Sabrina",[["14f4fb_cfb665c8cecc4a3f915d59ecc7372cdf~mv2.png",1.501],["14f4fb_ccfb094089134b27a65b8008ab140548~mv2.jpg",0.666],["14f4fb_8cd04cc0174b4bc2b5fdd33f7c95bcee~mv2.jpg",1.597],["14f4fb_74ff5ed1e6a641ec8530ebb424a29590~mv2.jpg",0.666],["14f4fb_f2b9a122bb454eb18d439cf4aa55f621~mv2.jpg",0.666]]],["Artista: KAPO",[["14f4fb_b9505e5b99434479a64c516219d4ba31~mv2_d_5357_3912_s_4_2.jpg",1.37],["14f4fb_df15ab106fbb4b519ddcc1f23d435086~mv2_d_4000_4144_s_4_2.jpg",0.965],["14f4fb_c3a9c9a9eeea40e5a1b147b81234a83a~mv2_d_3662_4000_s_4_2.jpg",0.915]]],["Artistas emergentes",[["14f4fb_e82cdeeb1f354ca38150280d46c711ec~mv2_d_6000_4000_s_4_2.jpg",1.501],["14f4fb_ace77dbc01c8427cbdda217f9ab1fe14~mv2_d_6000_4000_s_4_2.jpg",1.501],["14f4fb_6a425cecae704f25aca53f67560a9169~mv2_d_6000_4000_s_4_2.jpg",1.501]]],["Experimental",[["14f4fb_3c6ea1e81a93400bb35024d9af900c58~mv2.jpg",1.501],["14f4fb_c7c328c79ef0435592619f0cc7ccbe8d~mv2_d_6000_4000_s_4_2.jpg",1.501],["14f4fb_545f729dd5a845bcbdd114895dd988a4~mv2_d_6000_4000_s_4_2.jpg",1.501],["14f4fb_6663382b6a134ee6ae6cf16348bf9375~mv2_d_6000_4000_s_4_2.jpg",1.501],["14f4fb_5f6933f6ec6348999c18eb538412b6b8~mv2.jpg",1.501]]],["Naturaleza",[["14f4fb_f2a7ed1846ad41fa86dce3758b73a792~mv2.jpg",1.501],["14f4fb_5a786c1258bf4c26a079ad85b25813af~mv2.jpg",1.501],["14f4fb_c50af1954a4340858f6b59d67f59b974~mv2.png",1.501],["14f4fb_fc5461752fc54ada9334b00b39dc4282~mv2.jpg",1.0],["14f4fb_6ed08e70b70a40ca8ed663a1067d5485~mv2_d_6000_4000_s_4_2.jpg",1.501]]]];
   const TRACKS = [

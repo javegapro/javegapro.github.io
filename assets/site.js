@@ -959,6 +959,14 @@
     gsap.from(".cvcard", { y: 40, opacity: 0, duration: 0.7, stagger: 0.07, ease: "power3.out", clearProps: "transform,opacity", scrollTrigger: { trigger: ".cvs", start: "top 88%" } });
     gsap.from(".links a", { y: 20, opacity: 0, duration: 0.6, stagger: 0.05, ease: "power3.out", clearProps: "transform,opacity", scrollTrigger: { trigger: ".links", start: "top 94%" } });
 
+    // Frase del «por qué»: cada palabra se enciende a medida que se baja por la página
+    $$("[data-words]").forEach((el) => {
+      const texto = el.textContent.trim();
+      el.setAttribute("aria-label", texto);
+      el.innerHTML = texto.split(/\s+/).map((w) => `<span class="w" aria-hidden="true">${esc(w)}</span>`).join(" ");
+      gsap.fromTo($$(".w", el), { opacity: 0.14 }, { opacity: 1, stagger: 0.12, ease: "none", scrollTrigger: { trigger: el, start: "top 82%", end: "bottom 45%", scrub: 0.4 } });
+    });
+
     const refresh = () => ScrollTrigger.refresh();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
     addEventListener("load", refresh);

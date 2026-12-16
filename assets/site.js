@@ -894,7 +894,7 @@
     if (!motion) return;
     const intro = gsap.timeline({ defaults: { ease: "expo.out" } });
     intro.from(".kicker", { y: 16, opacity: 0, duration: 0.8, clearProps: "transform,opacity" }, 0.1)
-      .from(".name .ln > span", { yPercent: 110, duration: 1.2, stagger: 0.12, clearProps: "transform" }, 0.15)
+      .from(".name .ln > span", { yPercent: 140, duration: 1.2, stagger: 0.12, clearProps: "transform" }, 0.15)
       .from(".role", { y: 14, opacity: 0, duration: 0.7, clearProps: "transform,opacity" }, 0.5)
       .from(".sub", { y: 14, opacity: 0, duration: 0.7, clearProps: "transform,opacity" }, 0.6)
       .from(".disc li", { y: 12, opacity: 0, duration: 0.5, stagger: 0.04, clearProps: "transform,opacity" }, 0.7)

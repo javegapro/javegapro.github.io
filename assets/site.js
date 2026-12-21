@@ -927,10 +927,18 @@
     gsap.to(".wall", { yPercent: -8, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
     gsap.to(".hero-main", { y: -50, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
 
-    titles.forEach((h) => {
+    /* Títulos: mientras las letras engordan, cada palabra guarda el ancho que tendrá al final.
+       Así el título no cambia de línea a mitad de la animación ni empuja lo que está debajo.
+       El ancho se guarda en «em» para que siga siendo correcto si cambia el tamaño de la ventana. */
+    const fijarAnchos = (h) => $$(".wd", h).forEach((w) => { w.style.width = `${(w.getBoundingClientRect().width / parseFloat(getComputedStyle(w).fontSize)).toFixed(3)}em`; });
+    const soltarAnchos = (h) => $$(".wd", h).forEach((w) => { w.style.width = ""; });
+    const animarTitulos = () => titles.forEach((h) => {
       const chars = $$(".ch", h);
-      gsap.fromTo(chars, { fontWeight: 100, opacity: 0, yPercent: 45 }, { fontWeight: (i) => chars[i]._w, opacity: 1, yPercent: 0, duration: 1, stagger: 0.028, ease: "power3.out", clearProps: "opacity,transform", scrollTrigger: { trigger: h, start: "top 88%" } });
+      fijarAnchos(h);
+      gsap.fromTo(chars, { fontWeight: 100, opacity: 0, yPercent: 45 }, { fontWeight: (i) => chars[i]._w, opacity: 1, yPercent: 0, duration: 1, stagger: 0.028, ease: "power3.out", clearProps: "opacity,transform", onComplete: () => soltarAnchos(h), scrollTrigger: { trigger: h, start: "top 88%" } });
     });
+    /* Se mide con la tipografía ya cargada; si no, los anchos saldrían de la fuente de reemplazo */
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => { animarTitulos(); ScrollTrigger.refresh(); });
     $$(".sec-head .lead").forEach((p) => gsap.from(p, { y: 24, opacity: 0, duration: 0.8, ease: "power3.out", clearProps: "transform,opacity", scrollTrigger: { trigger: p, start: "top 90%" } }));
 
     gsap.from(".pj", { y: 70, opacity: 0, duration: 1, stagger: 0.12, ease: "power3.out", clearProps: "transform,opacity", scrollTrigger: { trigger: ".proj", start: "top 82%" } });

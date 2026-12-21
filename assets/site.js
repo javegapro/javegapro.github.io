@@ -94,7 +94,7 @@
     ["Hades", "Darkwave y synth industrial", "14f4fb_c3a196ceaa134db4bf63c7c7ead10845.wav"],
     ["Sauvage", "Beat global y fusión urbana", "14f4fb_84e760602c584506aeb3a5d417a9dcf1.mp3"]
   ];
-  const ACC = { inicio: "#7DD3C8", proyectos: "#E5484D", automatas: "#7FFF50", experiencia: "#FFB547", formacion: "#2F6BFF", video: "#FF3EA5", diseno: "#7C5CFF", fotografia: "#F2F2F2", sonido: "#22D3EE", "hoja-de-vida": "#7DD3C8" };
+  const ACC = { inicio: "#FFC24B", "por-que": "#F2B6C0", proyectos: "#E8453C", automatas: "#7FFF50", experiencia: "#FFC24B", formacion: "#F2B6C0", video: "#E8453C", diseno: "#FFC24B", fotografia: "#F2F2F2", sonido: "#F2B6C0", "hoja-de-vida": "#FFC24B" };
   const WIX = "https://static.wixstatic.com/media/";
   const wix = (id, w, h, mode = "fill") => `${WIX}${id}/v1/${mode}/w_${w},h_${h},al_c,q_80/${id.replace(/~.*$/, "")}.jpg`;
   const yt = (id, n = "mqdefault") => `https://i.ytimg.com/vi/${id}/${n}.jpg`;
@@ -263,7 +263,7 @@
   safe(() => {
     const wall = $("#tvwall");
     if (!wall) return;
-    const GLOW = ["#FF3EA5", "#22D3EE", "#FFE45E", "#7C5CFF", "#FF7A45", "#38F28A", "#4D7CFF", "#FF4D6D"];
+    const GLOW = ["#FFC24B", "#E8453C", "#F2B6C0", "#C23A4F", "#FFD98A", "#F28B6B", "#FFB3A1", "#B8324A"];
     let n = 0;
     CHANNELS.forEach(([key, name]) => {
       const list = VIDEOS.filter((v) => v[4] === key);
@@ -287,7 +287,7 @@
     });
     const cta = document.createElement("a");
     cta.className = "tv cta"; cta.href = "https://www.youtube.com/@javegapro"; cta.target = "_blank"; cta.rel = "noopener noreferrer";
-    cta.style.setProperty("--glow", "#FF2244");
+    cta.style.setProperty("--glow", "#E8453C");
     cta.innerHTML = '<span class="tv-screen"><canvas class="noise" width="96" height="54" aria-hidden="true"></canvas><span>Más en YouTube<small>@javegapro</small></span></span>';
     wall.append(cta);
     const nc = $(".noise", cta), nx = nc.getContext("2d");
@@ -526,7 +526,7 @@
     const io = new IntersectionObserver((es) => es.forEach((en) => {
       if (!en.isIntersecting) return;
       const id = en.target.id;
-      document.documentElement.style.setProperty("--acc", ACC[id] || "#7DD3C8");
+      document.documentElement.style.setProperty("--acc", ACC[id] || "#FFC24B");
       links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === `#${id}`));
     }), { rootMargin: "-45% 0px -50% 0px" });
     $$("main > section").forEach((s) => io.observe(s));
@@ -758,14 +758,14 @@
 
     const ctx = canvas.getContext("2d");
     /* Listones de luz con la paleta de la web: menta, cian y blanco */
-    const CYAN = "34,211,238", MINT = "125,211,200", PAPER = "244,246,250";
+    const CYAN = "242,182,192", MINT = "255,194,75", PAPER = "247,241,234"; /* rosa boleta, bombilla y luz de sala */
     const RIB = [MINT, CYAN, PAPER, CYAN, MINT];
     const BANDS = [[1, 4], [4, 12], [12, 40], [40, 120], [120, 360]];
     const E = [0, 0, 0, 0, 0];
     let W = 0, H = 0, run = false, last = 0, bAvg = 0, lastBeat = 0, pulse = 0, hx = -1, pk = 0, pkx = 0.5;
     const rings = [];
     const t0 = performance.now();
-    const size = () => { const r = canvas.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; canvas.width = Math.round(W * d); canvas.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0); ctx.fillStyle = "#081628"; ctx.fillRect(0, 0, W, H); };
+    const size = () => { const r = canvas.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; canvas.width = Math.round(W * d); canvas.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0); ctx.fillStyle = "#1C1214"; ctx.fillRect(0, 0, W, H); };
     size();
     addEventListener("resize", debounce(size, 150));
     const avg = (a, b) => { let s = 0; for (let i = a; i < b; i++) s += freq[i]; return s / ((b - a) * 255); };
@@ -792,7 +792,7 @@
       if (live && bass > bAvg * 1.22 && bass > 0.28 && now - lastBeat > 280) { lastBeat = now; pulse = 1; rings.push({ x: cx, y: cy, r: R * 0.6, a: 0.5 }); }
       pulse *= 0.9; pk *= 0.93;
       ctx.globalCompositeOperation = "source-over";
-      ctx.fillStyle = "rgba(8,22,40,.32)";
+      ctx.fillStyle = "rgba(28,18,20,.32)";
       ctx.fillRect(0, 0, W, H);
       /* Halo y núcleo: laten con los bajos */
       const gr = R * (1.3 + bass * 1.1 + pulse * 0.3);
@@ -873,7 +873,7 @@
       if (!e.isTrusted || e.detail === 0) return;
       const t = e.target.closest("a, button");
       if (!t || t.closest(".band, .viz")) return;
-      const acc = getComputedStyle(t).getPropertyValue("--acc").trim() || "#7DD3C8";
+      const acc = getComputedStyle(t).getPropertyValue("--acc").trim() || "#FFC24B";
       rs.push({ x: e.clientX, y: e.clientY, r: 6, a: 0.85, c: acc });
       if (rs.length > 6) rs.shift();
       if (!run) { run = true; requestAnimationFrame(loop); }
